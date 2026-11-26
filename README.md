@@ -102,4 +102,4 @@ Avalonia 11.3 et AvaloniaEdit (MIT), CommunityToolkit.Mvvm (MIT), Konscious.Secu
 (MIT), PDFsharp-MigraDoc (MIT), SkiaSharp (MIT), xUnit (Apache 2.0).
 
 ## Licence
-Aucune licence n'a encore été choisie : en l'état, tous droits réservés par l'auteur.
+[MIT](LICENSE). Le logiciel est fourni tel quel, sans aucune garantie.
