@@ -83,7 +83,8 @@
         <MenuItem Header="Nouvelle _note" InputGesture="Ctrl+N" Command="{Binding NewNoteCommand}" />
         <Separator />
         <MenuItem Header="_Renommer" InputGesture="F2" Command="{Binding RenameCommand}" />
-        <MenuItem Header="_Mettre à la corbeille" Command="{Binding TrashCommand}" />
+        <MenuItem Header="_Dupliquer la note ou le carnet…" Command="{Binding DuplicateCommand}" />
+        <MenuItem Header="_Mettre à la corbeille" InputGesture="Delete" Command="{Binding TrashCommand}" />
         <MenuItem Header="C_orbeille…" Command="{Binding TrashBinCommand}" />
         <Separator />
         <MenuItem Header="Conserver les _versions des notes" ToggleType="CheckBox" IsChecked="{Binding KeepNoteVersions}" />
@@ -143,6 +144,17 @@
         <!-- Folders / notebooks / notes -->
         <TreeView x:Name="Tree" Grid.Row="0" ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedNode, Mode=TwoWay}"
                   DoubleTapped="OnTreeDoubleTapped" KeyDown="OnTreeKeyDown" AutomationProperties.Name="Dossiers, carnets et notes">
+          <!-- Delete acts on the tree only, so that it never conflicts with the editor's own Delete key. -->
+          <TreeView.KeyBindings>
+            <KeyBinding Gesture="Delete" Command="{Binding TrashCommand}" />
+          </TreeView.KeyBindings>
+          <TreeView.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="Renommer" InputGesture="F2" Command="{Binding RenameCommand}" />
+              <MenuItem Header="Dupliquer…" Command="{Binding DuplicateCommand}" />
+              <MenuItem Header="Mettre à la corbeille" InputGesture="Delete" Command="{Binding TrashCommand}" />
+            </ContextMenu>
+          </TreeView.ContextMenu>
           <TreeView.Styles>
             <Style Selector="TreeViewItem">
               <Setter Property="IsExpanded" Value="True" />

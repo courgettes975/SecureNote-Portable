@@ -36,8 +36,24 @@ Rien n'est écrit ailleurs sur le PC : ni registre, ni AppData, ni dossier tempo
 
 ## 7.4 Organiser
 `Dossier › Carnet › (Sous-carnet) › Note`. Sélectionnez un dossier pour y créer un carnet, un carnet
-pour y créer une note ou un sous-carnet. F2 renomme. La **corbeille** (menu Carnet) permet de
-restaurer ou de supprimer définitivement ; l'espace est récupéré à l'enregistrement suivant.
+pour y créer une note ou un sous-carnet.
+
+Sur une note, un carnet (et un dossier pour le renommage et la corbeille), par clic droit dans
+l'arborescence ou par le menu Carnet :
+
+| Action | Raccourci | Détail |
+|---|---|---|
+| Renommer | F2 | Une note ouverte garde son onglet et prend le nouveau titre |
+| Dupliquer | menu Carnet ou clic droit | Le nom « X (copie) » est proposé et modifiable. Une note est copiée avec son texte, son encodage, ses fins de ligne et ses pièces jointes. Un carnet est copié avec ses sous-carnets, ses notes et leurs pièces jointes ; ce qui est dans la corbeille n'est pas copié |
+| Supprimer | Suppr | Place l'élément dans la corbeille après confirmation |
+
+La copie est indépendante de l'original (pièces jointes rechiffrées sous de nouveaux identifiants) ; le
+texte copié est celui affiché à l'écran, même non enregistré. Le marquage « épinglé » et « favori » et
+l'historique des versions ne sont pas copiés. Si un élément du coffre est corrompu, la copie échoue en
+entier et rien n'est ajouté.
+
+La **corbeille** (menu Carnet) permet de restaurer ou de supprimer définitivement ; l'espace est
+récupéré à l'enregistrement suivant.
 
 ## 7.5 Écrire
 | Action | Raccourci |

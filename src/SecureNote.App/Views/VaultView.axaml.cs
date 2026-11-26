@@ -1,9 +1,11 @@
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Search;
 using SecureNote.App.ViewModels;
@@ -34,6 +36,8 @@ public partial class VaultView : UserControl
         DataContextChanged += (_, _) => Attach(DataContext as VaultViewModel);
 
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
+        // A right-click selects the item under the pointer first, so the context menu acts on it.
+        Tree.AddHandler(PointerPressedEvent, OnTreePointerPressed, RoutingStrategies.Tunnel);
 
         // Files dropped anywhere on the vault page become attachments of the open note.
         DragDrop.SetAllowDrop(this, true);
@@ -192,6 +196,13 @@ public partial class VaultView : UserControl
     {
         VaultSearchBox.Focus();
         VaultSearchBox.SelectAll();
+    }
+
+    private void OnTreePointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (_vm is null || !e.GetCurrentPoint(Tree).Properties.IsRightButtonPressed) return;
+        var item = (e.Source as Visual)?.FindAncestorOfType<TreeViewItem>();
+        if (item?.DataContext is TreeNodeViewModel node) _vm.SelectedNode = node;
     }
 
     private void OnTreeDoubleTapped(object? sender, TappedEventArgs e) => _vm?.OpenSelected();

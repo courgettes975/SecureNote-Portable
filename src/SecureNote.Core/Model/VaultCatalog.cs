@@ -157,6 +157,41 @@ public sealed class VaultCatalog
         Notes.Where(n => n.NotebookId == notebookId && n.TrashedUtc is null)
              .OrderByDescending(n => n.Pinned).ThenBy(n => n.SortOrder).ThenBy(n => n.Title, StringComparer.CurrentCultureIgnoreCase);
 
+    /// <summary>
+    /// "Name (copie)", then "Name (copie 2)", "Name (copie 3)"… — the first one not already used among
+    /// <paramref name="siblings"/>. The base name is shortened when needed so the result stays within 255 characters.
+    /// </summary>
+    public static string UniqueCopyName(string name, IEnumerable<string> siblings)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(siblings);
+        var taken = new HashSet<string>(siblings, StringComparer.CurrentCultureIgnoreCase);
+        string Make(string suffix)
+        {
+            int room = 255 - suffix.Length;
+            return (name.Length > room ? name[..room].TrimEnd() : name) + suffix;
+        }
+        var candidate = Make(" (copie)");
+        for (int i = 2; taken.Contains(candidate); i++) candidate = Make($" (copie {i})");
+        return candidate;
+    }
+
+    /// <summary>Suggested title for a copy of a note: unique among the active notes of the same notebook.</summary>
+    public string CopyNameForNote(Guid noteId)
+    {
+        var note = FindNote(noteId);
+        return UniqueCopyName(note.Title, Notes.Where(n => n.NotebookId == note.NotebookId && n.TrashedUtc is null).Select(n => n.Title));
+    }
+
+    /// <summary>Suggested name for a copy of a notebook: unique among the active notebooks next to it.</summary>
+    public string CopyNameForNotebook(Guid notebookId)
+    {
+        var nb = Notebooks.FirstOrDefault(n => n.Id == notebookId) ?? throw new InvalidOperationException("Carnet introuvable.");
+        return UniqueCopyName(nb.Name, Notebooks
+            .Where(n => n.FolderId == nb.FolderId && n.ParentNotebookId == nb.ParentNotebookId && n.TrashedUtc is null)
+            .Select(n => n.Name));
+    }
+
     /// <summary>Versions of a note, most recent first.</summary>
     public IEnumerable<NoteVersionMeta> VersionsOf(Guid noteId) =>
         Versions.Where(v => v.NoteId == noteId).OrderByDescending(v => v.SavedUtc);

@@ -5,7 +5,7 @@
 Bloc-notes chiffré, hors ligne, portable sur clé USB. Windows 10 / 11 x64, sans installation ni droits
 administrateur, sans compte, sans télémétrie, sans accès réseau.
 
-**Version 0.6.0.** Logiciel personnel **non audité par un tiers** : ne lui confiez pas de secrets
+**Version 0.7.0.** Logiciel personnel **non audité par un tiers** : ne lui confiez pas de secrets
 vitaux sans sauvegarde indépendante. Voir [SECURITY.md](SECURITY.md).
 
 ## En bref
@@ -27,7 +27,7 @@ vitaux sans sauvegarde indépendante. Voir [SECURITY.md](SECURITY.md).
 | Clés FIDO2 via Windows WebAuthn, sans droits administrateur | ✅ essai réel réussi avec une **FEITIAN BioPass K49** ; **aucune YubiKey essayée** |
 | Détection des clés de sécurité USB branchées | ✅ USB seulement |
 | PIV, challenge-response YubiKey | ❌ reportés : aucune YubiKey disponible pour établir la compatibilité |
-| Dossiers, carnets, sous-carnets, notes, corbeille, compactage | ✅ |
+| Dossiers, carnets, sous-carnets, notes : renommer, dupliquer, corbeille, compactage | ✅ |
 | Onglets, recherche et remplacement (note, carnet, coffre), aller à la ligne, zoom, caractères invisibles | ✅ |
 | Encodages : « Interpréter comme » / « Convertir vers », caractères perdus, BOM, CRLF / LF / CR | ✅ |
 | Import TXT ; export TXT et PDF (PDF chiffrable en AES-256) | ✅ |
@@ -80,8 +80,8 @@ src/
   SecureNote.Export.Pdf/        export PDF en mémoire, chiffrement AES-256
   SecureNote.App/               interface Avalonia (MVVM, injection de dépendances)
 tests/
-  SecureNote.Tests/             127 tests du noyau, sans matériel
-  SecureNote.App.Tests/         34 tests d'interface sans écran
+  SecureNote.Tests/             137 tests du noyau, sans matériel
+  SecureNote.App.Tests/         38 tests d'interface sans écran
 ```
 
 ## Documentation

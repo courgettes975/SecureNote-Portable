@@ -1,5 +1,22 @@
 # Journal des modifications
 
+## [0.7.0] - 2026-11-26
+
+### Ajouté
+* **Dupliquer** une note ou un carnet (menu Carnet ou clic droit). Un carnet est copié avec ses
+  sous-carnets, ses notes et leurs pièces jointes, sans la corbeille. La copie est indépendante de
+  l'original et se fait en tout ou rien.
+* **Menu contextuel** de l'arborescence (renommer, dupliquer, corbeille) et touche Suppr pour la corbeille.
+* 14 nouveaux tests (175 au total).
+
+### Corrigé avant publication
+* Un raccourci mal nommé dans le menu empêchait l'ouverture de l'écran du coffre (détecté par les tests).
+
+### Limites
+* Les dossiers ne se dupliquent pas ; ils se renomment et vont à la corbeille.
+* Le choix de l'élément par clic droit repose sur un gestionnaire d'événements non couvert par les tests
+  sans écran : à vérifier à la main.
+
 ## [0.6.0] — 2026-11-26 — Phase 8 : paquet final
 
 ### Modifié
