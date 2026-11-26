@@ -1,0 +1,124 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SecureNote.App.ViewModels"
+             x:Class="SecureNote.App.Views.WelcomeView"
+             x:DataType="vm:WelcomeViewModel">
+  <Grid>
+    <!-- Main page (disabled while the recovery code step is displayed) -->
+    <ScrollViewer IsEnabled="{Binding !IsRecoveryStepVisible}">
+      <StackPanel Margin="32,24" Spacing="18" MaxWidth="1040">
+        <StackPanel Spacing="4">
+          <TextBlock Text="SecureNote Portable" FontSize="28" FontWeight="SemiBold" />
+          <TextBlock Text="🔒 Coffre verrouillé — fonctionnement entièrement hors ligne" Opacity="0.75" />
+          <TextBlock Text="{Binding Notice}" Foreground="#C77700" TextWrapping="Wrap"
+                     IsVisible="{Binding Notice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,24,*">
+          <!-- Open -->
+          <Border Grid.Column="0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Ouvrir un coffre" FontSize="18" FontWeight="SemiBold" />
+              <TextBlock Text="Coffre" />
+              <Grid ColumnDefinitions="*,8,Auto">
+                <ComboBox Grid.Column="0" ItemsSource="{Binding KnownVaults}" SelectedItem="{Binding SelectedVault}"
+                          HorizontalAlignment="Stretch" PlaceholderText="Aucun coffre trouvé dans Vaults/"
+                          AutomationProperties.Name="Coffre à ouvrir" />
+                <Button Grid.Column="2" Content="Parcourir…" Command="{Binding BrowseCommand}" />
+              </Grid>
+              <CheckBox Content="Utiliser un code de récupération" IsChecked="{Binding UseRecoveryCode}" />
+              <TextBox Watermark="Mot de passe principal" PasswordChar="•" Text="{Binding OpenPassword}"
+                       IsVisible="{Binding !UseRecoveryCode}" AutomationProperties.Name="Mot de passe">
+                <TextBox.KeyBindings>
+                  <KeyBinding Gesture="Enter" Command="{Binding OpenCommand}" />
+                </TextBox.KeyBindings>
+              </TextBox>
+              <TextBox Watermark="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" Text="{Binding OpenRecoveryCode}"
+                       FontFamily="Cascadia Mono,Consolas,monospace"
+                       IsVisible="{Binding UseRecoveryCode}" AutomationProperties.Name="Code de récupération">
+                <TextBox.KeyBindings>
+                  <KeyBinding Gesture="Enter" Command="{Binding OpenCommand}" />
+                </TextBox.KeyBindings>
+              </TextBox>
+              <CheckBox Content="Ce mot de passe est associé à une clé (mot de passe ET clé)" IsChecked="{Binding PasswordWithKey}"
+                        IsVisible="{Binding CanUseHardwareKey}" IsEnabled="{Binding !UseRecoveryCode}" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Déverrouiller" Classes="accent" Command="{Binding OpenCommand}" IsEnabled="{Binding !IsBusy}" />
+                <Button Content="🔑 Avec une clé matérielle" Command="{Binding OpenWithHardwareKeyCommand}" IsEnabled="{Binding !IsBusy}"
+                        IsVisible="{Binding CanUseHardwareKey}"
+                        ToolTip.Tip="Clé FIDO2 enregistrée pour ce coffre (PIN ou empreinte demandé par Windows)" />
+              </StackPanel>
+              <Button Content="Réparer ce coffre dans une copie…" Command="{Binding RepairCommand}" IsEnabled="{Binding !IsBusy}"
+                      ToolTip.Tip="Coffre endommagé : récupère tout ce qui est encore lisible dans un nouveau fichier, avec le mot de passe ou le code saisi ci-dessus" />
+              <TextBlock Text="{Binding OpenError}" Foreground="#D13438" TextWrapping="Wrap"
+                         IsVisible="{Binding OpenError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Create -->
+          <Border Grid.Column="2" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Créer un coffre" FontSize="18" FontWeight="SemiBold" />
+              <TextBox Watermark="Nom du coffre" Text="{Binding NewVaultName}" AutomationProperties.Name="Nom du coffre" />
+              <TextBox Watermark="Mot de passe ou phrase de passe" PasswordChar="•" RevealPassword="{Binding ShowPasswords}"
+                       Text="{Binding NewPassword}" AutomationProperties.Name="Nouveau mot de passe" />
+              <TextBox Watermark="Confirmer" PasswordChar="•" RevealPassword="{Binding ShowPasswords}"
+                       Text="{Binding NewPasswordConfirm}" AutomationProperties.Name="Confirmation du mot de passe" />
+              <ProgressBar Minimum="0" Maximum="4" Value="{Binding StrengthValue}" Height="6" />
+              <TextBlock Text="{Binding StrengthText}" TextWrapping="Wrap" FontSize="12" Opacity="0.8" />
+              <CheckBox Content="Afficher les mots de passe" IsChecked="{Binding ShowPasswords}" />
+              <CheckBox Content="Générer un code de récupération (recommandé)" IsChecked="{Binding WithRecoveryCode}" />
+              <CheckBox Content="Ajouter des notes de démonstration (fictives)" IsChecked="{Binding WithDemoData}" />
+              <Button Content="Créer le coffre" Command="{Binding CreateCommand}" IsEnabled="{Binding !IsBusy}" />
+              <TextBlock Text="{Binding CreateError}" Foreground="#D13438" TextWrapping="Wrap"
+                         IsVisible="{Binding CreateError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Height="4" />
+
+        <!-- Medium + hardware diagnostic -->
+        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Support et clés matérielles" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding MediumText}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="Diagnostic des clés matérielles" Command="{Binding DetectHardwareCommand}" />
+              <Button Content="⚙ Paramètres…" Command="{Binding SettingsCommand}" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding DiagnosticLines}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}" FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12" TextWrapping="Wrap" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Recovery code: shown once, must be typed back and is tested against the vault -->
+    <Border IsVisible="{Binding IsRecoveryStepVisible}" Background="#B0000000">
+      <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" CornerRadius="10" Padding="28"
+              MaxWidth="640" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Votre code de récupération" FontSize="20" FontWeight="SemiBold" />
+          <TextBlock TextWrapping="Wrap"
+                     Text="Ce code ouvre le coffre si vous oubliez le mot de passe. Il n'est affiché qu'UNE fois et n'est enregistré nulle part. Notez-le sur papier et conservez-le à l'écart de la clé USB." />
+          <SelectableTextBlock Text="{Binding PendingRecoveryCode}" FontFamily="Cascadia Mono,Consolas,monospace"
+                               FontSize="18" FontWeight="Bold" TextWrapping="Wrap" HorizontalAlignment="Center" />
+          <Button Content="Copier (le presse-papiers sera vidé après validation)" Command="{Binding CopyRecoveryCodeCommand}" HorizontalAlignment="Center" />
+          <TextBlock Text="Test de récupération : ressaisissez le code depuis votre copie." TextWrapping="Wrap" />
+          <TextBox Text="{Binding RecoveryConfirmInput}" Watermark="XXXX-XXXX-…" FontFamily="Cascadia Mono,Consolas,monospace"
+                   AutomationProperties.Name="Confirmation du code de récupération" />
+          <TextBlock Text="{Binding RecoveryError}" Foreground="#D13438" TextWrapping="Wrap"
+                     IsVisible="{Binding RecoveryError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <Button Content="Vérifier le code et ouvrir le coffre" Classes="accent" Command="{Binding ConfirmRecoveryCommand}"
+                  IsEnabled="{Binding !IsBusy}" HorizontalAlignment="Right" />
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

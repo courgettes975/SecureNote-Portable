@@ -1,0 +1,9 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hardware key abstraction (IHardwareKeyProvider), capability model, simulated provider for tests. -->
+  <ItemGroup>
+    <ProjectReference Include="..\SecureNote.Core\SecureNote.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SecureNote.Tests" />
+  </ItemGroup>
+</Project>

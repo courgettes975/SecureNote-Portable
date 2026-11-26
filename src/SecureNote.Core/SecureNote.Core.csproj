@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain model (vault catalog, notes), text encodings, line endings, portable paths, safe logging.
+       No UI, no crypto, no I/O beyond the portable folder helpers. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="SecureNote.Tests" />
+  </ItemGroup>
+</Project>

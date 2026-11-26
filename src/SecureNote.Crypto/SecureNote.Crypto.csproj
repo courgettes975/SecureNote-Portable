@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Cryptographic primitives behind interfaces: Argon2id, AES-256-GCM, HKDF, recovery codes.
+       No home-made cryptography: only standard, test-vector-checked primitives. -->
+  <ItemGroup>
+    <PackageReference Include="Konscious.Security.Cryptography.Argon2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SecureNote.Core\SecureNote.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SecureNote.Tests" />
+  </ItemGroup>
+</Project>

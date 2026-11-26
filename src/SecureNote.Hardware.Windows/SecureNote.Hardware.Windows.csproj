@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows-only implementations: webauthn.dll (FIDO2 without admin rights). PIV / OTP in phase 6. -->
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Stays net10.0 (not net10.0-windows) so the app remains portable to Linux/macOS later;
+         Windows-only types carry [SupportedOSPlatform("windows")] and are selected at runtime. -->
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SecureNote.Hardware\SecureNote.Hardware.csproj" />
+  </ItemGroup>
+</Project>

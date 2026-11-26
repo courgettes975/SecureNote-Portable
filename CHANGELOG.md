@@ -1,0 +1,146 @@
+# Journal des modifications
+
+## [0.6.0] — 2026-11-26 — Phase 8 : paquet final
+
+### Modifié
+* **Dossier portable simplifié** : il ne contient plus que `SecureNotePortable.exe` et un dossier
+  `Data` (coffres, sauvegardes, réglages, journal, fichiers temporaires, bibliothèques natives).
+  Les bibliothèques natives sont chargées depuis `Data\lib` au démarrage, toujours sans extraction
+  dans le dossier temporaire de Windows. L'ancienne disposition est migrée automatiquement.
+* Le script de publication ne supprime plus les coffres présents dans le dossier de sortie.
+
+### Ajouté
+* **Icône** de l'application (exécutable et fenêtres), régénérable par `build/make-icon.ps1`.
+* **Versionnage facultatif des notes** : le contenu remplacé à l'enregistrement est conservé chiffré
+  (20 versions par note), avec aperçu et restauration.
+* **Jeu de démonstration** fictif, proposé à la création d'un coffre.
+* Guides d'utilisation, de compilation et de création du paquet portable ; README refondu.
+* 9 nouveaux tests (161 au total).
+
+## [0.5.0] — 2026-11-26 — Phase 7 : renforcement
+
+### Ajouté
+* **Verrouillage automatique** au verrouillage de Windows, au changement d'utilisateur, à la mise en
+  veille, au retrait du support contenant l'application (sans tentative d'écriture) et, en option, au
+  retrait d'une clé de sécurité USB.
+* **Détection des clés de sécurité USB** sans droits administrateur (propriétés Plug-and-Play, la clé
+  n'est jamais ouverte) : fabricant et identifiants USB dans le diagnostic, indicateur dans la barre
+  d'état. Vérifié sur la machine de développement avec une FEITIAN (USB 096E:086E).
+* **Enregistrement automatique** (3 minutes par défaut, écriture vérifiée) et suppression au démarrage
+  des fichiers temporaires laissés par une écriture interrompue.
+* **Réparation** : reconstruit un nouveau coffre à partir de tout ce qui reste déchiffrable (corruption
+  partielle, fichier tronqué, catalogue perdu). L'original n'est jamais modifié.
+* **Renouvellement de la clé maîtresse** : tout est rechiffré, toutes les anciennes méthodes sont
+  révoquées, sauvegarde préalable systématique, refus sans modification si un élément est corrompu.
+* **Paramètres** (thème, délais, déclencheurs de verrouillage, sauvegardes, journal) ; effacement du
+  journal ; masquage de la fenêtre aux captures d'écran ; tas exclu des rapports d'erreur Windows ;
+  libération mémoire forcée au verrouillage.
+* 16 nouveaux tests (152 au total).
+
+### Corrigé
+* La sauvegarde précédant le renouvellement de la clé n'était prise que s'il restait des
+  modifications à enregistrer (défaut trouvé par les tests avant publication).
+
+### Limites
+* Le verrouillage au retrait d'une clé ne voit que les clés **USB** (pas NFC ni Bluetooth) et réagit à
+  la diminution du nombre de clés branchées, quelle que soit la clé retirée.
+* Le masquage des captures demande Windows 10 version 2004 ou plus récente ; une caméra ou un
+  administrateur n'est pas arrêté.
+* Les déclencheurs Windows (verrouillage de session, veille, retrait réel d'un périphérique) sont
+  testés par simulation des événements, pas par un essai physique.
+
+## [0.4.0] — 2026-11-26 — Phase 5 : pièces jointes, images, PDF
+
+### Ajouté
+* **Pièces jointes** chiffrées dans le coffre par blocs de 1 Mio (lecture en flux), empreinte SHA-256,
+  taille, type réel identifié par le contenu, alerte si l'extension ne correspond pas.
+* **Formats actifs** (EXE, MSI, BAT, CMD, PS1, JS, VBS, SCR, macros Office, raccourcis…) : ouverture
+  bloquée ; extraction possible seulement après confirmation.
+* **Ouverture temporaire** : une seule pièce jointe déchiffrée dans `Temp/` sous un nom aléatoire,
+  avertissement sur les copies créées par l'application externe, suppression au verrouillage.
+* **Images** : insertion depuis un fichier, le presse-papiers ou par glisser-déposer ; aperçu, plein
+  écran, légende, texte alternatif, largeur d'affichage ; suppression des métadonnées EXIF / GPS et
+  compression sur demande (l'orientation EXIF est appliquée aux pixels).
+* Une note en texte brut ne devient note enrichie qu'après confirmation explicite.
+* **Export PDF** (note, carnet, dossier, sélection) rendu en mémoire, sans fichier temporaire en
+  clair ; PDF standard ou protégé par mot de passe d'ouverture en **AES-256**.
+* **Vérification d'intégrité** complète (menu Sécurité) : chaque note et chaque pièce jointe est
+  déchiffrée et son empreinte recalculée.
+* Export TXT : option d'export des pièces jointes dans un sous-dossier.
+* 30 nouveaux tests (136 au total).
+
+### Sécurité
+* Dépendance transitive `System.Security.Cryptography.Pkcs` de PDFsharp épinglée en 10.0.15
+  (GHSA-2fmv-rv2c-59x7, GHSA-846f-f764-76mx).
+
+### Validation matérielle
+* Premier essai sur clé réelle réussi avec une FEITIAN BioPass FIDO2 Pro (K49), rapporté par l'utilisateur.
+  Aucune YubiKey essayée à ce jour.
+
+### Limites
+* Les images ne sont pas affichées dans le texte de l'éditeur : un repère `[[image:nom]]` marque leur
+  position, utilisée par l'export PDF.
+* L'« aperçu avant export » PDF est un résumé (pages, notes, images, taille, chiffrement), pas un rendu.
+* Les caractères absents de la police choisie (idéogrammes, émojis) apparaissent comme des cases vides
+  dans le PDF.
+
+## [0.3.0] — 2026-11-26 — Phase 4 : clés FIDO2
+
+### Ajouté
+* Intégration **Windows WebAuthn** réelle (`webauthn.dll`, sans droits administrateur) : création d'un
+  identifiant non résident avec `hmac-secret`, lecture du secret, vérification utilisateur exigée
+  (PIN ou empreinte gérés par Windows et la clé). Structures natives transcrites de `webauthn.h`.
+* Menu **Sécurité › Méthodes de déverrouillage** : ajouter une clé (« clé seule » ou « mot de passe ET
+  clé »), changer le mot de passe, nouveau code de récupération, supprimer une méthode. Toute nouvelle
+  méthode est testée avant d'être conservée ; la dernière méthode ne peut pas être supprimée.
+* Écran d'accueil : « Avec une clé matérielle » (une seule invite pour toutes les clés enregistrées)
+  et case « mot de passe ET clé ». Une invite annulée n'est pas comptée comme tentative échouée.
+* Refus explicite d'une clé qui n'active pas `hmac-secret` ; description de la clé (AAGUID, transport).
+* Guides : clés FEITIAN K49 et YubiKey, récupération d'accès. 7 nouveaux tests (106 au total).
+
+### Limite
+* **Non essayé avec une clé réelle** : seuls le fournisseur simulé et la compilation contre l'en-tête
+  officiel valident ce code. Premier essai à faire sur un coffre de test (docs/05).
+
+## [0.2.0] — 2026-11-26 — Phase 3 terminée
+
+### Ajouté
+* Menu **Encodage** : « Interpréter comme… » (relire les mêmes octets) et « Convertir vers… » (mêmes
+  caractères, autre encodage) clairement séparés ; liste des caractères perdus avant toute conversion
+  avec perte ; BOM ; conversion CRLF / LF / CR ; 11 encodages principaux + pages de codes système.
+* **Import TXT** (plusieurs fichiers, encodage détecté, BOM et fins de ligne mémorisés) et **export TXT**
+  (note, sélection, coffre entier) : encodage, BOM, fins de ligne, arborescence, index, noms nettoyés,
+  doublons, avertissement « non chiffré », refus de toute perte silencieuse de caractères.
+* **Recherche** : dans la note (Ctrl+F / Ctrl+H, casse, mot entier, expression régulière), dans le
+  carnet ou tout le coffre (Ctrl+Maj+F) avec navigation vers le résultat ; aller à la ligne (Ctrl+G).
+* **Corbeille** : restauration, suppression définitive, vidage ; restaurer un carnet ou un dossier
+  ramène exactement ce qui avait été supprimé avec lui.
+* Confirmation à la fermeture d'un onglet modifié ; menu Édition ; affichage des caractères
+  invisibles, tabulations en espaces, largeur de tabulation.
+* 27 nouveaux tests (99 au total).
+
+### Modifié
+* Fermer un onglet modifié demande désormais quoi faire au lieu de conserver le texte en attente.
+
+## [0.1.0] — 2026-11-26 — Phase 1 + socle compilable
+
+### Ajouté
+* Analyse fonctionnelle, modèle de menace, comparaison WPF / Avalonia, choix des bibliothèques.
+* Spécification du format de coffre `.snvault` v1 et politique de migration.
+* Noyau cryptographique : Argon2id, AES-256-GCM, HKDF-SHA256, code de récupération 160 bits.
+* Coffre : création, ouverture, verrouillage, emplacements de clé (mot de passe, récupération,
+  hmac-secret, mot de passe + hmac-secret), changement de mot de passe sans rechiffrement,
+  écriture transactionnelle vérifiée, copie `.bak`, sauvegardes chiffrées tournantes.
+* Modèle : dossiers, carnets, sous-carnets, notes, corbeille logique, purge avec compactage.
+* Texte : catalogue d'encodages (Unicode, ANSI, Windows-1252, ISO-8859-1/15, ASCII, OEM 850, pages
+  de codes système), détection, BOM, conversion avec liste des caractères perdus, « interpréter
+  comme », fins de ligne CRLF / LF / CR.
+* Abstraction `IHardwareKeyProvider`, fournisseur simulé, diagnostic réel de l'API Windows WebAuthn.
+* Interface Avalonia : accueil (créer, ouvrir, code de récupération testé, diagnostic), coffre
+  (arborescence, onglets, éditeur, barre d'état, enregistrement, verrouillage manuel et automatique).
+* 72 tests automatisés ; scripts de compilation et de publication portable x64.
+
+### Non inclus (phases suivantes)
+* Enregistrement réel d'une clé FEITIAN / YubiKey (Phase 4), PIV et challenge-response (Phase 6).
+* Images, pièces jointes, export PDF (Phase 5) ; rotation de clé maîtresse, réparation de coffre,
+  protections mémoire avancées (Phase 7) ; jeu de données de démonstration (Phase 8).

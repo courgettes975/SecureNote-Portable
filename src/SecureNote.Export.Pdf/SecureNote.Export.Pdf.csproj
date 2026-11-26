@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- PDF export (PDFsharp + MigraDoc, MIT, fully managed). Rendered in memory: no clear-text temporary file. -->
+  <ItemGroup>
+    <PackageReference Include="PDFsharp-MigraDoc" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SecureNote.Core\SecureNote.Core.csproj" />
+    <ProjectReference Include="..\SecureNote.Vault\SecureNote.Vault.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SecureNote.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Automated tests that need NO hardware key. Manual hardware tests are described in docs/TESTS-MANUELS.md. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="System.IO.Hashing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SecureNote.Core\SecureNote.Core.csproj" />
+    <ProjectReference Include="..\..\src\SecureNote.Crypto\SecureNote.Crypto.csproj" />
+    <ProjectReference Include="..\..\src\SecureNote.Hardware\SecureNote.Hardware.csproj" />
+    <ProjectReference Include="..\..\src\SecureNote.Vault\SecureNote.Vault.csproj" />
+    <ProjectReference Include="..\..\src\SecureNote.Export.Pdf\SecureNote.Export.Pdf.csproj" />
+  </ItemGroup>
+</Project>

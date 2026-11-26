@@ -1,0 +1,22 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+TestResults/
+
+# Never commit real vaults, backups or runtime data
+*.snvault
+*.snvault.bak
+*.snbak
+/Vaults/
+/Backups/
+/Logs/
+/Temp/
+/Config/
+
+# Cahier des charges d origine (fichier personnel, non publié)
+prompt SecureNote.txt
+
+# Dossier de données créé à côté d un exécutable de développement
+/Data/

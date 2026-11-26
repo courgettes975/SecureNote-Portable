@@ -1,0 +1,265 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SecureNote.App.ViewModels"
+             xmlns:txt="using:SecureNote.Core.Text"
+             xmlns:ae="using:AvaloniaEdit"
+             x:Class="SecureNote.App.Views.VaultView"
+             x:DataType="vm:VaultViewModel">
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" />
+    <KeyBinding Gesture="Ctrl+L" Command="{Binding LockCommand}" />
+    <KeyBinding Gesture="Ctrl+N" Command="{Binding NewNoteCommand}" />
+    <KeyBinding Gesture="Ctrl+W" Command="{Binding CloseCurrentTabCommand}" />
+    <KeyBinding Gesture="Ctrl+Tab" Command="{Binding NextTabCommand}" />
+    <KeyBinding Gesture="Ctrl+Shift+Tab" Command="{Binding PreviousTabCommand}" />
+    <KeyBinding Gesture="Ctrl+OemPlus" Command="{Binding ZoomInCommand}" />
+    <KeyBinding Gesture="Ctrl+Add" Command="{Binding ZoomInCommand}" />
+    <KeyBinding Gesture="Ctrl+OemMinus" Command="{Binding ZoomOutCommand}" />
+    <KeyBinding Gesture="Ctrl+Subtract" Command="{Binding ZoomOutCommand}" />
+    <KeyBinding Gesture="Ctrl+D0" Command="{Binding ZoomResetCommand}" />
+    <KeyBinding Gesture="Ctrl+G" Command="{Binding GoToLineCommand}" />
+    <KeyBinding Gesture="Ctrl+P" Command="{Binding ExportCurrentNoteCommand}" />
+    <KeyBinding Gesture="F2" Command="{Binding RenameCommand}" />
+  </UserControl.KeyBindings>
+
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="_Fichier">
+        <MenuItem Header="_Enregistrer" InputGesture="Ctrl+S" Command="{Binding SaveCommand}" />
+        <Separator />
+        <MenuItem Header="_Importer des fichiers TXT…" Command="{Binding ImportTxtCommand}" />
+        <MenuItem Header="Ajouter des _pièces jointes à la note…" Command="{Binding AddAttachmentsCommand}" />
+        <MenuItem Header="Insérer des i_mages dans la note…" Command="{Binding AddImagesCommand}" />
+        <Separator />
+        <MenuItem Header="_Verrouiller le coffre" InputGesture="Ctrl+L" Command="{Binding LockCommand}" />
+      </MenuItem>
+      <MenuItem Header="É_dition">
+        <MenuItem Header="_Annuler" InputGesture="Ctrl+Z" Click="OnUndo" />
+        <MenuItem Header="_Rétablir" InputGesture="Ctrl+Y" Click="OnRedo" />
+        <Separator />
+        <MenuItem Header="_Couper" InputGesture="Ctrl+X" Click="OnCut" />
+        <MenuItem Header="Co_pier" InputGesture="Ctrl+C" Click="OnCopy" />
+        <MenuItem Header="C_oller" InputGesture="Ctrl+V" Click="OnPaste" />
+        <MenuItem Header="_Tout sélectionner" InputGesture="Ctrl+A" Click="OnSelectAll" />
+        <MenuItem Header="Coller une _image du presse-papiers" Command="{Binding PasteImageCommand}" />
+        <Separator />
+        <MenuItem Header="Rechercher dans la _note…" InputGesture="Ctrl+F" Click="OnFind" />
+        <MenuItem Header="R_emplacer dans la note…" InputGesture="Ctrl+H" Click="OnReplace" />
+        <MenuItem Header="Rechercher dans le carnet ou le co_ffre" InputGesture="Ctrl+Shift+F" Click="OnFocusVaultSearch" />
+        <MenuItem Header="Aller à la _ligne…" InputGesture="Ctrl+G" Command="{Binding GoToLineCommand}" />
+      </MenuItem>
+      <MenuItem Header="_Affichage">
+        <MenuItem Header="_Retour à la ligne automatique" ToggleType="CheckBox" IsChecked="{Binding WordWrap}" />
+        <MenuItem Header="Afficher espaces, tabulations et _fins de ligne" ToggleType="CheckBox" IsChecked="{Binding ShowInvisibles}" />
+        <MenuItem Header="Convertir les _tabulations en espaces à la saisie" ToggleType="CheckBox" IsChecked="{Binding ConvertTabsToSpaces}" />
+        <MenuItem Header="_Largeur de tabulation">
+          <MenuItem Header="2" Command="{Binding SetTabWidthCommand}" CommandParameter="2" />
+          <MenuItem Header="4" Command="{Binding SetTabWidthCommand}" CommandParameter="4" />
+          <MenuItem Header="8" Command="{Binding SetTabWidthCommand}" CommandParameter="8" />
+        </MenuItem>
+        <Separator />
+        <MenuItem Header="Zoom _avant" InputGesture="Ctrl+OemPlus" Command="{Binding ZoomInCommand}" />
+        <MenuItem Header="Zoom a_rrière" InputGesture="Ctrl+OemMinus" Command="{Binding ZoomOutCommand}" />
+        <MenuItem Header="Zoom _100 %" InputGesture="Ctrl+D0" Command="{Binding ZoomResetCommand}" />
+        <Separator />
+        <MenuItem Header="_Fermer l'onglet" InputGesture="Ctrl+W" Command="{Binding CloseCurrentTabCommand}" />
+        <MenuItem Header="Onglet _suivant" InputGesture="Ctrl+Tab" Command="{Binding NextTabCommand}" />
+        <MenuItem Header="Onglet _précédent" InputGesture="Ctrl+Shift+Tab" Command="{Binding PreviousTabCommand}" />
+      </MenuItem>
+      <MenuItem Header="E_ncodage">
+        <!-- Two clearly distinct operations; sub-menus are filled in code-behind from EncodingCatalog. -->
+        <MenuItem x:Name="InterpretMenu" Header="_Interpréter comme… (relire les mêmes octets, sans conversion)" />
+        <MenuItem x:Name="ConvertMenu" Header="_Convertir vers… (mêmes caractères, autre encodage)" />
+        <Separator />
+        <MenuItem Header="Activer / désactiver le _BOM" Command="{Binding ToggleBomCommand}" />
+        <Separator />
+        <MenuItem Header="Fins de ligne → CRLF (Windows)" Command="{Binding ConvertLineEndingsCommand}" CommandParameter="{x:Static txt:LineEnding.CrLf}" />
+        <MenuItem Header="Fins de ligne → LF (Unix)" Command="{Binding ConvertLineEndingsCommand}" CommandParameter="{x:Static txt:LineEnding.Lf}" />
+        <MenuItem Header="Fins de ligne → CR (ancien Mac)" Command="{Binding ConvertLineEndingsCommand}" CommandParameter="{x:Static txt:LineEnding.Cr}" />
+      </MenuItem>
+      <MenuItem Header="_Carnet">
+        <MenuItem Header="Nouveau _dossier" Command="{Binding NewFolderCommand}" />
+        <MenuItem Header="Nouveau _carnet / sous-carnet" Command="{Binding NewNotebookCommand}" />
+        <MenuItem Header="Nouvelle _note" InputGesture="Ctrl+N" Command="{Binding NewNoteCommand}" />
+        <Separator />
+        <MenuItem Header="_Renommer" InputGesture="F2" Command="{Binding RenameCommand}" />
+        <MenuItem Header="_Mettre à la corbeille" Command="{Binding TrashCommand}" />
+        <MenuItem Header="C_orbeille…" Command="{Binding TrashBinCommand}" />
+        <Separator />
+        <MenuItem Header="Conserver les _versions des notes" ToggleType="CheckBox" IsChecked="{Binding KeepNoteVersions}" />
+        <MenuItem Header="Versions de la note _ouverte…" Command="{Binding NoteVersionsCommand}" />
+      </MenuItem>
+      <MenuItem Header="_Sécurité">
+        <MenuItem Header="_Méthodes de déverrouillage… (mot de passe, clés, récupération)" Command="{Binding ManageUnlockMethodsCommand}" />
+        <MenuItem Header="Vérifier l'_intégrité du coffre…" Command="{Binding VerifyIntegrityCommand}" />
+        <MenuItem Header="_Renouveler la clé maîtresse…" Command="{Binding RotateMasterKeyCommand}" />
+        <Separator />
+        <MenuItem Header="_Verrouiller le coffre" InputGesture="Ctrl+L" Command="{Binding LockCommand}" />
+      </MenuItem>
+      <MenuItem Header="_Outils">
+        <MenuItem Header="_Paramètres…" Command="{Binding SettingsCommand}" />
+        <MenuItem Header="_Effacer le journal technique…" Command="{Binding ClearLogCommand}" />
+      </MenuItem>
+      <MenuItem Header="E_xportation">
+        <MenuItem Header="Exporter la _note ouverte en TXT…" InputGesture="Ctrl+P" Command="{Binding ExportCurrentNoteCommand}" />
+        <MenuItem Header="Exporter la _sélection (dossier, carnet ou note) en TXT…" Command="{Binding ExportSelectionCommand}" />
+        <MenuItem Header="Exporter _tout le coffre en TXT…" Command="{Binding ExportVaultCommand}" />
+        <Separator />
+        <MenuItem Header="Exporter la note ouverte en _PDF…" Command="{Binding ExportPdfCurrentCommand}" />
+        <MenuItem Header="Exporter la sélection (dossier, carnet ou note) en P_DF…" Command="{Binding ExportPdfSelectionCommand}" />
+      </MenuItem>
+    </Menu>
+
+    <!-- Tool bar -->
+    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,0,0,1" Padding="8,4">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Button Content="📁 Dossier" Command="{Binding NewFolderCommand}" ToolTip.Tip="Nouveau dossier" />
+        <Button Content="📓 Carnet" Command="{Binding NewNotebookCommand}" ToolTip.Tip="Nouveau carnet dans le dossier sélectionné, ou sous-carnet" />
+        <Button Content="📄 Note" Command="{Binding NewNoteCommand}" ToolTip.Tip="Nouvelle note (Ctrl+N)" />
+        <Button Content="💾 Enregistrer" Command="{Binding SaveCommand}" ToolTip.Tip="Enregistrer (Ctrl+S)" />
+        <Button Content="🗑 Corbeille" Command="{Binding TrashBinCommand}" ToolTip.Tip="Restaurer ou supprimer définitivement" />
+        <Button Content="🔒 Verrouiller" Command="{Binding LockCommand}" ToolTip.Tip="Verrouiller le coffre (Ctrl+L)" />
+      </StackPanel>
+    </Border>
+
+    <!-- Status bar -->
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,1,0,0" Padding="10,4">
+      <Grid ColumnDefinitions="Auto,16,Auto,16,Auto,16,*,16,Auto">
+        <TextBlock Grid.Column="0" Text="🔓 Déverrouillé" FontSize="12" />
+        <TextBlock Grid.Column="2" Text="{Binding SaveState}" FontSize="12" />
+        <TextBlock Grid.Column="4" Text="{Binding KeyStatus}" FontSize="12" AutomationProperties.Name="Clés de sécurité USB branchées" />
+        <TextBlock Grid.Column="6" Text="{Binding StatusMessage}" FontSize="12" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="8" Text="{Binding CaretStatus}" FontSize="12" AutomationProperties.Name="Position du curseur et encodage" />
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Background="#33C77700" Padding="10,4"
+            IsVisible="{Binding RecoveryWarningText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+      <TextBlock Text="{Binding RecoveryWarningText}" FontSize="12" TextWrapping="Wrap" />
+    </Border>
+
+    <Grid ColumnDefinitions="300,4,*,4,270">
+      <Grid Grid.Column="0" RowDefinitions="*,4,Auto">
+        <!-- Folders / notebooks / notes -->
+        <TreeView x:Name="Tree" Grid.Row="0" ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedNode, Mode=TwoWay}"
+                  DoubleTapped="OnTreeDoubleTapped" KeyDown="OnTreeKeyDown" AutomationProperties.Name="Dossiers, carnets et notes">
+          <TreeView.Styles>
+            <Style Selector="TreeViewItem">
+              <Setter Property="IsExpanded" Value="True" />
+            </Style>
+          </TreeView.Styles>
+          <TreeView.ItemTemplate>
+            <TreeDataTemplate DataType="vm:TreeNodeViewModel" ItemsSource="{Binding Children}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="{Binding Icon}" />
+                <TextBlock Text="{Binding Name}" />
+              </StackPanel>
+            </TreeDataTemplate>
+          </TreeView.ItemTemplate>
+        </TreeView>
+
+        <GridSplitter Grid.Row="1" ResizeDirection="Rows" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <!-- Search in notebook / whole vault -->
+        <StackPanel Grid.Row="2" Margin="8" Spacing="6">
+          <Grid ColumnDefinitions="*,6,Auto">
+            <TextBox x:Name="VaultSearchBox" Grid.Column="0" Watermark="Rechercher dans le coffre…" Text="{Binding SearchQuery}"
+                     AutomationProperties.Name="Recherche dans le coffre">
+              <TextBox.KeyBindings>
+                <KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" />
+              </TextBox.KeyBindings>
+            </TextBox>
+            <Button Grid.Column="2" Content="🔍" Command="{Binding SearchCommand}" ToolTip.Tip="Lancer la recherche" AutomationProperties.Name="Lancer la recherche" />
+          </Grid>
+          <WrapPanel>
+            <CheckBox Content="Tout le coffre" IsChecked="{Binding SearchWholeVault}" Margin="0,0,12,0"
+                      ToolTip.Tip="Décoché : seulement le carnet sélectionné" />
+            <CheckBox Content="Casse" IsChecked="{Binding SearchCaseSensitive}" Margin="0,0,12,0" />
+            <CheckBox Content="Regex" IsChecked="{Binding SearchRegex}" />
+          </WrapPanel>
+          <TextBlock Text="{Binding SearchSummary}" FontSize="12" Opacity="0.8" TextWrapping="Wrap"
+                     IsVisible="{Binding SearchSummary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <ListBox ItemsSource="{Binding SearchResults}" SelectedItem="{Binding SelectedSearchResult, Mode=TwoWay}" MaxHeight="220"
+                   IsVisible="{Binding SearchResults.Count}" AutomationProperties.Name="Résultats de recherche">
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="vm:SearchResultViewModel">
+                <StackPanel>
+                  <TextBlock FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis">
+                    <Run Text="{Binding Title, Mode=OneWay}" /><Run Text=" — " /><Run Text="{Binding Location, Mode=OneWay}" />
+                  </TextBlock>
+                  <TextBlock Text="{Binding Preview}" FontSize="12" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </Grid>
+
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+      <GridSplitter Grid.Column="3" ResizeDirection="Columns" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+      <!-- Attachments and images of the open note -->
+      <DockPanel Grid.Column="4" IsEnabled="{Binding HasOpenTab}" Margin="8">
+        <TextBlock DockPanel.Dock="Top" Text="Pièces jointes de la note" FontWeight="SemiBold" Margin="0,0,0,6" />
+        <WrapPanel DockPanel.Dock="Top">
+          <Button Content="➕ Fichier" Command="{Binding AddAttachmentsCommand}" Margin="0,0,4,4" ToolTip.Tip="Ajouter des pièces jointes (ou glissez des fichiers sur la fenêtre)" />
+          <Button Content="🖼 Image" Command="{Binding AddImagesCommand}" Margin="0,0,4,4" ToolTip.Tip="Insérer des images dans la note" />
+        </WrapPanel>
+        <StackPanel DockPanel.Dock="Bottom" Spacing="6">
+          <Image Source="{Binding PreviewImage}" MaxHeight="170" Stretch="Uniform" IsVisible="{Binding HasSelectedImage}"
+                 AutomationProperties.Name="Aperçu de l'image sélectionnée" />
+          <SelectableTextBlock Text="{Binding AttachmentInfo}" FontSize="11" TextWrapping="Wrap" Opacity="0.85" />
+          <WrapPanel>
+            <Button Content="Ouvrir" Command="{Binding OpenAttachmentCommand}" Margin="0,0,4,4" ToolTip.Tip="Déchiffrer temporairement et ouvrir avec l'application associée" />
+            <Button Content="Enregistrer sous…" Command="{Binding SaveAttachmentAsCommand}" Margin="0,0,4,4" />
+            <Button Content="Propriétés…" Command="{Binding EditAttachmentCommand}" Margin="0,0,4,4" ToolTip.Tip="Renommer, légende, texte alternatif, largeur" />
+            <Button Content="Supprimer" Command="{Binding RemoveAttachmentCommand}" Margin="0,0,4,4" />
+          </WrapPanel>
+          <WrapPanel IsVisible="{Binding HasSelectedImage}">
+            <Button Content="Plein écran" Command="{Binding ViewImageCommand}" Margin="0,0,4,4" />
+            <Button Content="Placer dans le texte" Command="{Binding InsertImageMarkerCommand}" Margin="0,0,4,4" ToolTip.Tip="Insère un repère [[image:…]] à la position du curseur : l'image y apparaîtra dans le PDF" />
+            <Button Content="Nettoyer…" Command="{Binding CleanImageCommand}" Margin="0,0,4,4" ToolTip.Tip="Supprimer les métadonnées EXIF / GPS ou compresser" />
+          </WrapPanel>
+        </StackPanel>
+        <ListBox ItemsSource="{Binding Attachments}" SelectedItem="{Binding SelectedAttachment, Mode=TwoWay}"
+                 AutomationProperties.Name="Pièces jointes de la note">
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="vm:AttachmentItemViewModel">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="{Binding Icon}" VerticalAlignment="Center" />
+                <StackPanel>
+                  <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Detail}" FontSize="11" Opacity="0.7" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+
+      <!-- Tabs + editor -->
+      <DockPanel Grid.Column="2">
+        <TabStrip DockPanel.Dock="Top" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab, Mode=TwoWay}">
+          <TabStrip.ItemTemplate>
+            <DataTemplate DataType="vm:NoteTabViewModel">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="{Binding Header}" FontSize="13" VerticalAlignment="Center" />
+                <Button Content="✕" Command="{Binding CloseCommand}" Padding="4,0" FontSize="11" Background="Transparent"
+                        ToolTip.Tip="Fermer l'onglet (Ctrl+W)" AutomationProperties.Name="Fermer l'onglet" />
+              </StackPanel>
+            </DataTemplate>
+          </TabStrip.ItemTemplate>
+        </TabStrip>
+        <Grid>
+          <TextBlock Text="Ouvrez une note (double-clic) ou créez-en une dans un carnet."
+                     IsVisible="{Binding !HasOpenTab}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6" />
+          <ae:TextEditor x:Name="Editor" IsVisible="{Binding HasOpenTab}" ShowLineNumbers="True"
+                         FontSize="{Binding EditorFontSize}" WordWrap="{Binding WordWrap}"
+                         HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                         AutomationProperties.Name="Éditeur de note" />
+        </Grid>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

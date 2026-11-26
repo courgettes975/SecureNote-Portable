@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Avalonia UI (MVVM). All logic lives in the other projects; this one can be replaced (e.g. WPF) without touching them. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>SecureNotePortable</AssemblyName>
+    <RootNamespace>SecureNote.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Invariant globalization would break culture-aware sorting and ANSI code page detection: keep ICU/NLS. -->
+    <SatelliteResourceLanguages>fr;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SecureNote.Core\SecureNote.Core.csproj" />
+    <ProjectReference Include="..\SecureNote.Crypto\SecureNote.Crypto.csproj" />
+    <ProjectReference Include="..\SecureNote.Vault\SecureNote.Vault.csproj" />
+    <ProjectReference Include="..\SecureNote.Export.Pdf\SecureNote.Export.Pdf.csproj" />
+    <ProjectReference Include="..\SecureNote.Hardware\SecureNote.Hardware.csproj" />
+    <ProjectReference Include="..\SecureNote.Hardware.Windows\SecureNote.Hardware.Windows.csproj" />
+  </ItemGroup>
+</Project>

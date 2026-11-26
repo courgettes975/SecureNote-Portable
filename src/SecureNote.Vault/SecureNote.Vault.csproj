@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .snvault format reader/writer, key slots, transactional storage, backups, migrations, vault session. -->
+  <ItemGroup>
+    <ProjectReference Include="..\SecureNote.Core\SecureNote.Core.csproj" />
+    <ProjectReference Include="..\SecureNote.Crypto\SecureNote.Crypto.csproj" />
+    <ProjectReference Include="..\SecureNote.Hardware\SecureNote.Hardware.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SecureNote.Tests" />
+  </ItemGroup>
+</Project>

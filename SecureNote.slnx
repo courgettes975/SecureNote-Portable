@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SecureNote.App/SecureNote.App.csproj" />
+    <Project Path="src/SecureNote.Core/SecureNote.Core.csproj" />
+    <Project Path="src/SecureNote.Crypto/SecureNote.Crypto.csproj" />
+    <Project Path="src/SecureNote.Export.Pdf/SecureNote.Export.Pdf.csproj" />
+    <Project Path="src/SecureNote.Hardware/SecureNote.Hardware.csproj" />
+    <Project Path="src/SecureNote.Hardware.Windows/SecureNote.Hardware.Windows.csproj" />
+    <Project Path="src/SecureNote.Vault/SecureNote.Vault.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SecureNote.App.Tests/SecureNote.App.Tests.csproj" />
+    <Project Path="tests/SecureNote.Tests/SecureNote.Tests.csproj" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="README.md" />
+    <File Path="SECURITY.md" />
+    <File Path="THREAT-MODEL.md" />
+    <File Path="CHANGELOG.md" />
+  </Folder>
+</Solution>
