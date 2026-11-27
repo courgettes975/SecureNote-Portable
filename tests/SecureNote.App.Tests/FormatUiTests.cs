@@ -262,14 +262,19 @@ public sealed class FormatUiTests : IDisposable
             "---", "", "```", "dotnet publish -c Release", "```"), rich: true);
         vm.Session.Catalog.AttachmentsOf(note.Id).ToList();
         editor.CaretOffset = 0;
-        vm.ShowPreview = true;
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-        _window!.UpdateLayout();
-        _window.CaptureRenderedFrame()?.Save(Path.Combine(folder, "editeur-apercu.png"));
-        vm.ShowPreview = false;
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-        _window.UpdateLayout();
-        _window.CaptureRenderedFrame()?.Save(Path.Combine(folder, "editeur.png"));
+        foreach (var (variant, suffix) in new[] { (Avalonia.Styling.ThemeVariant.Light, "clair"), (Avalonia.Styling.ThemeVariant.Dark, "sombre") })
+        {
+            Avalonia.Application.Current!.RequestedThemeVariant = variant;
+            vm.ShowPreview = true;
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            _window!.UpdateLayout();
+            _window.CaptureRenderedFrame()?.Save(Path.Combine(folder, $"editeur-apercu-{suffix}.png"));
+            vm.ShowPreview = false;
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            _window.UpdateLayout();
+            _window.CaptureRenderedFrame()?.Save(Path.Combine(folder, $"editeur-{suffix}.png"));
+        }
+        Avalonia.Application.Current!.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Default;
         vm.SaveAndClose();
     }
 

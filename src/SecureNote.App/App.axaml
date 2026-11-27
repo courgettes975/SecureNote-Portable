@@ -2,8 +2,167 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="SecureNote.App.App"
              RequestedThemeVariant="Default">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <!-- Rounded controls, as on macOS. -->
+      <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">12</CornerRadius>
+
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://SecureNotePortable/Styles/Icons.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <ResourceDictionary.ThemeDictionaries>
+        <!-- ───────────── Clair ───────────── -->
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Apple.Window" Color="#F5F5F7" />
+          <SolidColorBrush x:Key="Apple.Sidebar" Color="#EBEBF0" />
+          <SolidColorBrush x:Key="Apple.Card" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Apple.Separator" Color="#D9D9DE" />
+          <SolidColorBrush x:Key="Apple.Accent" Color="#007AFF" />
+          <SolidColorBrush x:Key="Apple.TextSecondary" Color="#6E6E73" />
+          <SolidColorBrush x:Key="Apple.Success" Color="#1F9D4C" />
+          <SolidColorBrush x:Key="Apple.Warning" Color="#C77700" />
+          <SolidColorBrush x:Key="Apple.Danger" Color="#D70015" />
+          <SolidColorBrush x:Key="Apple.BannerBackground" Color="#FFF1CC" />
+          <SolidColorBrush x:Key="Apple.BannerText" Color="#6B4A00" />
+
+          <SolidColorBrush x:Key="ButtonBackground" Color="#14000000" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#1F000000" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#2E000000" />
+          <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#0A000000" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+          <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="Transparent" />
+          <SolidColorBrush x:Key="ToggleButtonBackground" Color="#14000000" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundPointerOver" Color="#1F000000" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundPressed" Color="#2E000000" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#26007AFF" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#33007AFF" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#40007AFF" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#007AFF" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#007AFF" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#007AFF" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrush" Color="Transparent" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="Transparent" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="Transparent" />
+
+          <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBorderBrush" Color="#D1D1D6" />
+          <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#B8B8BE" />
+          <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#007AFF" />
+          <SolidColorBrush x:Key="ComboBoxBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#D1D1D6" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#B8B8BE" />
+
+          <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver" Color="#12000000" />
+          <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="#1C000000" />
+          <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="#007AFF" />
+          <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="#0A72E8" />
+          <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed" Color="#0A6AD6" />
+          <SolidColorBrush x:Key="TreeViewItemForegroundSelected" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TreeViewItemForegroundSelectedPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TreeViewItemForegroundSelectedPressed" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver" Color="#0F000000" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundPressed" Color="#1A000000" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelected" Color="#26007AFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver" Color="#33007AFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPressed" Color="#40007AFF" />
+
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#D9D9DE" />
+          <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="#007AFF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemForegroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="#0A6AD6" />
+          <SolidColorBrush x:Key="MenuFlyoutItemForegroundPressed" Color="#FFFFFF" />
+        </ResourceDictionary>
+
+        <!-- ───────────── Sombre ───────────── -->
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Apple.Window" Color="#1C1C1E" />
+          <SolidColorBrush x:Key="Apple.Sidebar" Color="#2A2A2D" />
+          <SolidColorBrush x:Key="Apple.Card" Color="#252527" />
+          <SolidColorBrush x:Key="Apple.Separator" Color="#3A3A3C" />
+          <SolidColorBrush x:Key="Apple.Accent" Color="#0A84FF" />
+          <SolidColorBrush x:Key="Apple.TextSecondary" Color="#98989F" />
+          <SolidColorBrush x:Key="Apple.Success" Color="#32D74B" />
+          <SolidColorBrush x:Key="Apple.Warning" Color="#FF9F0A" />
+          <SolidColorBrush x:Key="Apple.Danger" Color="#FF453A" />
+          <SolidColorBrush x:Key="Apple.BannerBackground" Color="#3D3320" />
+          <SolidColorBrush x:Key="Apple.BannerText" Color="#FFD98A" />
+
+          <SolidColorBrush x:Key="ButtonBackground" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#2EFFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#3DFFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#0FFFFFFF" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+          <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="Transparent" />
+          <SolidColorBrush x:Key="ToggleButtonBackground" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundPointerOver" Color="#2EFFFFFF" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundPressed" Color="#3DFFFFFF" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#330A84FF" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#400A84FF" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#4D0A84FF" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#4DA3FF" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#4DA3FF" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#4DA3FF" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrush" Color="Transparent" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="Transparent" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="Transparent" />
+
+          <SolidColorBrush x:Key="TextControlBackground" Color="#1C1C1E" />
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#1C1C1E" />
+          <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#1C1C1E" />
+          <SolidColorBrush x:Key="TextControlBorderBrush" Color="#48484A" />
+          <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#636366" />
+          <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#0A84FF" />
+          <SolidColorBrush x:Key="ComboBoxBackground" Color="#2C2C2E" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#2C2C2E" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#48484A" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#636366" />
+
+          <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver" Color="#14FFFFFF" />
+          <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="#0A84FF" />
+          <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="#2B91FF" />
+          <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed" Color="#4DA3FF" />
+          <SolidColorBrush x:Key="TreeViewItemForegroundSelected" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TreeViewItemForegroundSelectedPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TreeViewItemForegroundSelectedPressed" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver" Color="#14FFFFFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundPressed" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelected" Color="#330A84FF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver" Color="#400A84FF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPressed" Color="#4D0A84FF" />
+
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#2C2C2E" />
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#48484A" />
+          <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="#0A84FF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemForegroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="#2B91FF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemForegroundPressed" Color="#FFFFFF" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
   <Application.Styles>
-    <FluentTheme />
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#007AFF" RegionColor="#F5F5F7" ErrorText="#D70015" />
+        <ColorPaletteResources x:Key="Dark" Accent="#0A84FF" RegionColor="#1C1C1E" ErrorText="#FF453A" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
     <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+    <StyleInclude Source="avares://SecureNotePortable/Styles/Apple.axaml" />
   </Application.Styles>
 </Application>

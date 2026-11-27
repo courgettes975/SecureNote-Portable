@@ -5,7 +5,7 @@
 Bloc-notes chiffré, hors ligne, portable sur clé USB. Windows 10 / 11 x64, sans installation ni droits
 administrateur, sans compte, sans télémétrie, sans accès réseau.
 
-**Version 0.8.0.** Logiciel personnel **non audité par un tiers** : ne lui confiez pas de secrets
+**Version 0.9.0.** Logiciel personnel **non audité par un tiers** : ne lui confiez pas de secrets
 vitaux sans sauvegarde indépendante. Voir [SECURITY.md](SECURITY.md).
 
 ## En bref

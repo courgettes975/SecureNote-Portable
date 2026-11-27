@@ -26,7 +26,7 @@
     <KeyBinding Gesture="F6" Command="{Binding MoveCommand}" />
   </UserControl.KeyBindings>
 
-  <DockPanel>
+  <DockPanel Background="{DynamicResource Apple.Window}">
     <Menu DockPanel.Dock="Top">
       <MenuItem Header="_Fichier">
         <MenuItem Header="_Enregistrer" InputGesture="Ctrl+S" Command="{Binding SaveCommand}" />
@@ -152,37 +152,64 @@
     </Menu>
 
     <!-- Tool bar -->
-    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,0,0,1" Padding="8,4">
-      <StackPanel Orientation="Horizontal" Spacing="6">
-        <Button Content="📁 Dossier" Command="{Binding NewFolderCommand}" ToolTip.Tip="Nouveau dossier" />
-        <Button Content="📓 Carnet" Command="{Binding NewNotebookCommand}" ToolTip.Tip="Nouveau carnet dans le dossier sélectionné, ou sous-carnet" />
-        <Button Content="📄 Note" Command="{Binding NewNoteCommand}" ToolTip.Tip="Nouvelle note (Ctrl+N)" />
-        <Button Content="💾 Enregistrer" Command="{Binding SaveCommand}" ToolTip.Tip="Enregistrer (Ctrl+S)" />
-        <Button Content="🗑 Corbeille" Command="{Binding TrashBinCommand}" ToolTip.Tip="Restaurer ou supprimer définitivement" />
-        <Button Content="🔒 Verrouiller" Command="{Binding LockCommand}" ToolTip.Tip="Verrouiller le coffre (Ctrl+L)" />
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Apple.Window}" BorderBrush="{DynamicResource Apple.Separator}" BorderThickness="0,0,0,1" Padding="10,4">
+      <StackPanel Orientation="Horizontal" Spacing="2">
+        <Button Classes="tool" Command="{Binding NewFolderCommand}" ToolTip.Tip="Nouveau dossier" AutomationProperties.Name="Nouveau dossier">
+          <Image Source="{DynamicResource Icon.Folder}" />
+        </Button>
+        <Button Classes="tool" Command="{Binding NewNotebookCommand}" ToolTip.Tip="Nouveau carnet dans le dossier sélectionné, ou sous-carnet" AutomationProperties.Name="Nouveau carnet dans le dossier sélectionné, ou sous-carnet">
+          <Image Source="{DynamicResource Icon.Notebook}" />
+        </Button>
+        <Button Classes="tool" Command="{Binding NewNoteCommand}" ToolTip.Tip="Nouvelle note (Ctrl+N)" AutomationProperties.Name="Nouvelle note (Ctrl+N)">
+          <Image Source="{DynamicResource Icon.Note}" />
+        </Button>
+        <Border Classes="vsep" />
+        <Button Classes="tool" Command="{Binding SaveCommand}" ToolTip.Tip="Enregistrer (Ctrl+S)" AutomationProperties.Name="Enregistrer (Ctrl+S)">
+          <Image Source="{DynamicResource Icon.Save}" />
+        </Button>
+        <Button Classes="tool" Command="{Binding MoveCommand}" ToolTip.Tip="Déplacer vers un autre carnet ou dossier (F6)" AutomationProperties.Name="Déplacer vers un autre carnet ou dossier (F6)">
+          <Image Source="{DynamicResource Icon.Move}" />
+        </Button>
+        <Button Classes="tool" Command="{Binding DuplicateCommand}" ToolTip.Tip="Dupliquer la note ou le carnet" AutomationProperties.Name="Dupliquer la note ou le carnet">
+          <Image Source="{DynamicResource Icon.Copy}" />
+        </Button>
+        <Button Classes="tool" Command="{Binding TrashBinCommand}" ToolTip.Tip="Corbeille : restaurer ou supprimer définitivement" AutomationProperties.Name="Corbeille : restaurer ou supprimer définitivement">
+          <Image Source="{DynamicResource Icon.Trash}" />
+        </Button>
+        <Border Classes="vsep" />
+        <Button Classes="tool" Command="{Binding LockCommand}" ToolTip.Tip="Verrouiller le coffre (Ctrl+L)" AutomationProperties.Name="Verrouiller le coffre (Ctrl+L)">
+          <Image Source="{DynamicResource Icon.Lock}" />
+        </Button>
       </StackPanel>
     </Border>
 
     <!-- Status bar -->
-    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,1,0,0" Padding="10,4">
-      <Grid ColumnDefinitions="Auto,16,Auto,16,Auto,16,*,16,Auto">
-        <TextBlock Grid.Column="0" Text="🔓 Déverrouillé" FontSize="12" />
-        <TextBlock Grid.Column="2" Text="{Binding SaveState}" FontSize="12" />
-        <TextBlock Grid.Column="4" Text="{Binding KeyStatus}" FontSize="12" AutomationProperties.Name="Clés de sécurité USB branchées" />
-        <TextBlock Grid.Column="6" Text="{Binding StatusMessage}" FontSize="12" TextTrimming="CharacterEllipsis" />
-        <TextBlock Grid.Column="8" Text="{Binding CaretStatus}" FontSize="12" AutomationProperties.Name="Position du curseur et encodage" />
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Apple.Window}" BorderBrush="{DynamicResource Apple.Separator}" BorderThickness="0,1,0,0" Padding="14,6">
+      <Grid ColumnDefinitions="Auto,18,Auto,18,Auto,18,*,18,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+          <Image Source="{DynamicResource Icon.Unlock}" Width="15" Height="15" VerticalAlignment="Center" />
+          <TextBlock Text="Déverrouillé" Classes="status" />
+        </StackPanel>
+        <TextBlock Grid.Column="2" Text="{Binding SaveState}" Classes="save" Classes.dirty="{Binding HasUnsavedChanges}" />
+        <TextBlock Grid.Column="4" Text="{Binding KeyStatus}" Classes="status" AutomationProperties.Name="Clés de sécurité USB branchées" />
+        <TextBlock Grid.Column="6" Text="{Binding StatusMessage}" Classes="status" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="8" Text="{Binding CaretStatus}" Classes="status" AutomationProperties.Name="Position du curseur et encodage" />
       </Grid>
     </Border>
 
-    <Border DockPanel.Dock="Bottom" Background="#33C77700" Padding="10,4"
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Apple.BannerBackground}" Padding="14,7"
             IsVisible="{Binding RecoveryWarningText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-      <TextBlock Text="{Binding RecoveryWarningText}" FontSize="12" TextWrapping="Wrap" />
+      <StackPanel Orientation="Horizontal" Spacing="9">
+        <Image Source="{DynamicResource Icon.Warning}" Width="18" Height="18" VerticalAlignment="Center" />
+        <TextBlock Text="{Binding RecoveryWarningText}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Apple.BannerText}" VerticalAlignment="Center" />
+      </StackPanel>
     </Border>
 
-    <Grid ColumnDefinitions="300,4,*,4,270">
-      <Grid Grid.Column="0" RowDefinitions="*,4,Auto">
+    <Grid ColumnDefinitions="290,5,*,5,260">
+      <Grid Grid.Column="0" RowDefinitions="*,5,Auto" Background="{DynamicResource Apple.Sidebar}">
         <!-- Folders / notebooks / notes -->
         <TreeView x:Name="Tree" Grid.Row="0" ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedNode, Mode=TwoWay}"
+                  Background="Transparent" Padding="8,10"
                   DoubleTapped="OnTreeDoubleTapped" KeyDown="OnTreeKeyDown" AutomationProperties.Name="Dossiers, carnets et notes">
           <!-- Delete acts on the tree only, so that it never conflicts with the editor's own Delete key. -->
           <TreeView.KeyBindings>
@@ -203,18 +230,18 @@
           </TreeView.Styles>
           <TreeView.ItemTemplate>
             <TreeDataTemplate DataType="vm:TreeNodeViewModel" ItemsSource="{Binding Children}">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Text="{Binding Icon}" />
-                <TextBlock Text="{Binding Name}" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Image Source="{Binding IconKey, Converter={x:Static views:IconConverter.Instance}}" Width="19" Height="19" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
               </StackPanel>
             </TreeDataTemplate>
           </TreeView.ItemTemplate>
         </TreeView>
 
-        <GridSplitter Grid.Row="1" ResizeDirection="Rows" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+        <GridSplitter Grid.Row="1" Classes="h" ResizeDirection="Rows" />
 
         <!-- Search in notebook / whole vault -->
-        <StackPanel Grid.Row="2" Margin="8" Spacing="6">
+        <StackPanel Grid.Row="2" Margin="10,8,10,12" Spacing="6">
           <Grid ColumnDefinitions="*,6,Auto">
             <TextBox x:Name="VaultSearchBox" Grid.Column="0" Watermark="Rechercher dans le coffre…" Text="{Binding SearchQuery}"
                      AutomationProperties.Name="Recherche dans le coffre">
@@ -222,7 +249,9 @@
                 <KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" />
               </TextBox.KeyBindings>
             </TextBox>
-            <Button Grid.Column="2" Content="🔍" Command="{Binding SearchCommand}" ToolTip.Tip="Lancer la recherche" AutomationProperties.Name="Lancer la recherche" />
+            <Button Grid.Column="2" Classes="tool" Command="{Binding SearchCommand}" ToolTip.Tip="Lancer la recherche" AutomationProperties.Name="Lancer la recherche">
+              <Image Source="{DynamicResource Icon.Search}" />
+            </Button>
           </Grid>
           <WrapPanel>
             <CheckBox Content="Tout le coffre" IsChecked="{Binding SearchWholeVault}" Margin="0,0,12,0"
@@ -248,23 +277,30 @@
         </StackPanel>
       </Grid>
 
-      <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+      <GridSplitter Grid.Column="1" Classes="v" ResizeDirection="Columns" />
 
-      <GridSplitter Grid.Column="3" ResizeDirection="Columns" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+      <GridSplitter Grid.Column="3" Classes="v" ResizeDirection="Columns" />
 
       <!-- Attachments and images of the open note -->
-      <DockPanel Grid.Column="4" IsEnabled="{Binding HasOpenTab}" Margin="8">
-        <TextBlock DockPanel.Dock="Top" Text="Pièces jointes de la note" FontWeight="SemiBold" Margin="0,0,0,6" />
+      <DockPanel Grid.Column="4" IsEnabled="{Binding HasOpenTab}" Margin="12,12,12,10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+          <Image Source="{DynamicResource Icon.Paperclip}" Width="20" Height="20" />
+          <TextBlock Text="Pièces jointes" Classes="heading" VerticalAlignment="Center" />
+        </StackPanel>
         <WrapPanel DockPanel.Dock="Top">
-          <Button Content="➕ Fichier" Command="{Binding AddAttachmentsCommand}" Margin="0,0,4,4" ToolTip.Tip="Ajouter des pièces jointes (ou glissez des fichiers sur la fenêtre)" />
-          <Button Content="🖼 Image" Command="{Binding AddImagesCommand}" Margin="0,0,4,4" ToolTip.Tip="Insérer des images dans la note" />
+          <Button Classes="icon" Command="{Binding AddAttachmentsCommand}" Margin="0,0,6,6" ToolTip.Tip="Ajouter des pièces jointes (ou glissez des fichiers sur la fenêtre)">
+            <StackPanel Orientation="Horizontal" Spacing="6"><Image Source="{DynamicResource Icon.Plus}" /><TextBlock Text="Fichier" VerticalAlignment="Center" /></StackPanel>
+          </Button>
+          <Button Classes="icon" Command="{Binding AddImagesCommand}" Margin="0,0,6,6" ToolTip.Tip="Insérer des images dans la note">
+            <StackPanel Orientation="Horizontal" Spacing="6"><Image Source="{DynamicResource Icon.Image}" /><TextBlock Text="Image" VerticalAlignment="Center" /></StackPanel>
+          </Button>
         </WrapPanel>
         <StackPanel DockPanel.Dock="Bottom" Spacing="6">
           <Image Source="{Binding PreviewImage}" MaxHeight="170" Stretch="Uniform" IsVisible="{Binding HasSelectedImage}"
                  AutomationProperties.Name="Aperçu de l'image sélectionnée" />
           <SelectableTextBlock Text="{Binding AttachmentInfo}" FontSize="11" TextWrapping="Wrap" Opacity="0.85" />
           <WrapPanel>
-            <Button Content="Ouvrir" Command="{Binding OpenAttachmentCommand}" Margin="0,0,4,4" ToolTip.Tip="Déchiffrer temporairement et ouvrir avec l'application associée" />
+            <Button Content="Ouvrir" Command="{Binding OpenAttachmentCommand}" Margin="0,0,6,6" ToolTip.Tip="Déchiffrer temporairement et ouvrir avec l'application associée" />
             <Button Content="Enregistrer sous…" Command="{Binding SaveAttachmentAsCommand}" Margin="0,0,4,4" />
             <Button Content="Propriétés…" Command="{Binding EditAttachmentCommand}" Margin="0,0,4,4" ToolTip.Tip="Renommer, légende, texte alternatif, largeur" />
             <Button Content="Supprimer" Command="{Binding RemoveAttachmentCommand}" Margin="0,0,4,4" />
@@ -279,8 +315,8 @@
                  AutomationProperties.Name="Pièces jointes de la note">
           <ListBox.ItemTemplate>
             <DataTemplate DataType="vm:AttachmentItemViewModel">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Text="{Binding Icon}" VerticalAlignment="Center" />
+              <StackPanel Orientation="Horizontal" Spacing="9">
+                <Image Source="{Binding IconKey, Converter={x:Static views:IconConverter.Instance}}" Width="24" Height="24" VerticalAlignment="Center" />
                 <StackPanel>
                   <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" />
                   <TextBlock Text="{Binding Detail}" FontSize="11" Opacity="0.7" TextTrimming="CharacterEllipsis" />
@@ -292,35 +328,61 @@
       </DockPanel>
 
       <!-- Tabs + editor -->
-      <DockPanel Grid.Column="2">
-        <TabStrip DockPanel.Dock="Top" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab, Mode=TwoWay}">
+      <DockPanel Grid.Column="2" Background="{DynamicResource Apple.Card}">
+        <TabStrip DockPanel.Dock="Top" Background="{DynamicResource Apple.Window}" Padding="10,6,10,6" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab, Mode=TwoWay}">
           <TabStrip.ItemTemplate>
             <DataTemplate DataType="vm:NoteTabViewModel">
               <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock Text="{Binding Header}" FontSize="13" VerticalAlignment="Center" />
-                <Button Content="✕" Command="{Binding CloseCommand}" Padding="4,0" FontSize="11" Background="Transparent"
+                <Button Content="✕" Command="{Binding CloseCommand}" Padding="5,0" MinHeight="20" MinWidth="20" FontSize="11" Background="Transparent"
                         ToolTip.Tip="Fermer l'onglet (Ctrl+W)" AutomationProperties.Name="Fermer l'onglet" />
               </StackPanel>
             </DataTemplate>
           </TabStrip.ItemTemplate>
         </TabStrip>
-        <Border DockPanel.Dock="Top" IsVisible="{Binding HasOpenTab}" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,0,0,1" Padding="6,3">
+        <Border DockPanel.Dock="Top" IsVisible="{Binding HasOpenTab}" Background="{DynamicResource Apple.Card}" BorderBrush="{DynamicResource Apple.Separator}" BorderThickness="0,0,0,1" Padding="8,3">
           <WrapPanel>
-          <Button Content="G" Command="{Binding FormatCommand}" CommandParameter="bold" ToolTip.Tip="Gras (Ctrl+B)" AutomationProperties.Name="Gras (Ctrl+B)" Padding="9,3" MinWidth="32" FontWeight="Bold" />
-          <Button Content="I" Command="{Binding FormatCommand}" CommandParameter="italic" ToolTip.Tip="Italique (Ctrl+I)" AutomationProperties.Name="Italique (Ctrl+I)" Padding="9,3" MinWidth="32" FontStyle="Italic" />
-          <Button Command="{Binding FormatCommand}" CommandParameter="strike" ToolTip.Tip="Barré" AutomationProperties.Name="Barré" Padding="9,3" MinWidth="32">
-            <TextBlock Text="S" TextDecorations="Strikethrough" />
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="bold" ToolTip.Tip="Gras (Ctrl+B)" AutomationProperties.Name="Gras (Ctrl+B)">
+            <TextBlock Text="G" FontSize="15" FontWeight="Bold" />
           </Button>
-          <Button Content="&lt;/&gt;" Command="{Binding FormatCommand}" CommandParameter="code" ToolTip.Tip="Code" AutomationProperties.Name="Code" Padding="9,3" MinWidth="32" />
-          <Button Content="T1" Command="{Binding FormatCommand}" CommandParameter="h1" ToolTip.Tip="Titre 1" AutomationProperties.Name="Titre 1" Padding="9,3" MinWidth="32" />
-          <Button Content="T2" Command="{Binding FormatCommand}" CommandParameter="h2" ToolTip.Tip="Titre 2" AutomationProperties.Name="Titre 2" Padding="9,3" MinWidth="32" />
-          <Button Content="T3" Command="{Binding FormatCommand}" CommandParameter="h3" ToolTip.Tip="Titre 3" AutomationProperties.Name="Titre 3" Padding="9,3" MinWidth="32" />
-          <Button Content="•" Command="{Binding FormatCommand}" CommandParameter="bullet" ToolTip.Tip="Liste à puces" AutomationProperties.Name="Liste à puces" Padding="9,3" MinWidth="32" />
-          <Button Content="1." Command="{Binding FormatCommand}" CommandParameter="numbered" ToolTip.Tip="Liste numérotée" AutomationProperties.Name="Liste numérotée" Padding="9,3" MinWidth="32" />
-          <Button Content="☑" Command="{Binding FormatCommand}" CommandParameter="task" ToolTip.Tip="Liste de tâches" AutomationProperties.Name="Liste de tâches" Padding="9,3" MinWidth="32" />
-          <Button Content="❝" Command="{Binding FormatCommand}" CommandParameter="quote" ToolTip.Tip="Citation" AutomationProperties.Name="Citation" Padding="9,3" MinWidth="32" />
-          <Button Content="―" Command="{Binding FormatCommand}" CommandParameter="rule" ToolTip.Tip="Ligne horizontale" AutomationProperties.Name="Ligne horizontale" Padding="9,3" MinWidth="32" />
-          <Button Content="▦ Tableau ▾" Padding="9,3" ToolTip.Tip="Tableaux" AutomationProperties.Name="Tableaux">
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="italic" ToolTip.Tip="Italique (Ctrl+I)" AutomationProperties.Name="Italique (Ctrl+I)">
+            <TextBlock Text="I" FontSize="15" FontStyle="Italic" FontFamily="Georgia,Times New Roman" />
+          </Button>
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="strike" ToolTip.Tip="Barré" AutomationProperties.Name="Barré">
+            <TextBlock Text="S" FontSize="15" TextDecorations="Strikethrough" />
+          </Button>
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="code" ToolTip.Tip="Code" AutomationProperties.Name="Code">
+            <TextBlock Text="&lt;/&gt;" FontSize="13" FontFamily="Consolas,Cascadia Mono" Foreground="{DynamicResource Apple.Accent}" />
+          </Button>
+          <Border Classes="vsep" />
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="h1" ToolTip.Tip="Titre 1" AutomationProperties.Name="Titre 1">
+            <TextBlock Text="T1" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Apple.Accent}" />
+          </Button>
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="h2" ToolTip.Tip="Titre 2" AutomationProperties.Name="Titre 2">
+            <TextBlock Text="T2" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Apple.Accent}" />
+          </Button>
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="h3" ToolTip.Tip="Titre 3" AutomationProperties.Name="Titre 3">
+            <TextBlock Text="T3" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Apple.Accent}" />
+          </Button>
+          <Border Classes="vsep" />
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="bullet" ToolTip.Tip="Liste à puces" AutomationProperties.Name="Liste à puces">
+            <TextBlock Text="•" FontSize="20" Foreground="{DynamicResource Apple.Accent}" />
+          </Button>
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="numbered" ToolTip.Tip="Liste numérotée" AutomationProperties.Name="Liste numérotée">
+            <TextBlock Text="1." FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Apple.Accent}" />
+          </Button>
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="task" ToolTip.Tip="Liste de tâches" AutomationProperties.Name="Liste de tâches">
+            <Image Source="{DynamicResource Icon.Check}" />
+          </Button>
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="quote" ToolTip.Tip="Citation" AutomationProperties.Name="Citation">
+            <TextBlock Text="❝" FontSize="16" Foreground="{DynamicResource Apple.Accent}" />
+          </Button>
+          <Button Classes="tool" Command="{Binding FormatCommand}" CommandParameter="rule" ToolTip.Tip="Ligne horizontale" AutomationProperties.Name="Ligne horizontale">
+            <TextBlock Text="―" FontSize="16" Foreground="{DynamicResource Apple.Accent}" />
+          </Button>
+          <Border Classes="vsep" />
+          <Button Classes="tool" ToolTip.Tip="Tableaux" AutomationProperties.Name="Tableaux">
+            <StackPanel Orientation="Horizontal" Spacing="6"><Image Source="{DynamicResource Icon.Table}" /><TextBlock Text="Tableau" FontSize="13" VerticalAlignment="Center" /><TextBlock Text="▾" FontSize="10" VerticalAlignment="Center" Classes="secondary" /></StackPanel>
             <Button.Flyout>
               <MenuFlyout>
                 <MenuItem Header="Insérer un tableau…" Command="{Binding FormatCommand}" CommandParameter="table-insert" />
@@ -337,18 +399,20 @@
               </MenuFlyout>
             </Button.Flyout>
           </Button>
-          <ToggleButton Content="👁 Aperçu" IsChecked="{Binding ShowPreview}" Padding="9,3" Margin="6,0,0,0" ToolTip.Tip="Afficher l'aperçu mis en forme à côté du texte" AutomationProperties.Name="Aperçu mis en forme" />
+          <ToggleButton Classes="tool" IsChecked="{Binding ShowPreview}" ToolTip.Tip="Afficher l'aperçu mis en forme à côté du texte" AutomationProperties.Name="Aperçu mis en forme">
+            <StackPanel Orientation="Horizontal" Spacing="6"><Image Source="{DynamicResource Icon.Eye}" /><TextBlock Text="Aperçu" FontSize="13" VerticalAlignment="Center" /></StackPanel>
+          </ToggleButton>
         </WrapPanel>
         </Border>
         <!-- Three fixed columns: editor | splitter | preview. The preview columns have width 0 until the preview is shown. -->
         <Grid x:Name="EditorHost" ColumnDefinitions="*,0,0">
           <TextBlock Text="Ouvrez une note (double-clic) ou créez-en une dans un carnet."
                      IsVisible="{Binding !HasOpenTab}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6" />
-          <ae:TextEditor x:Name="Editor" Grid.Column="0" IsVisible="{Binding HasOpenTab}" ShowLineNumbers="True"
+          <ae:TextEditor x:Name="Editor" Grid.Column="0" IsVisible="{Binding HasOpenTab}" ShowLineNumbers="True" Background="{DynamicResource Apple.Card}" Padding="6,4"
                          FontSize="{Binding EditorFontSize}" WordWrap="{Binding WordWrap}"
                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                          AutomationProperties.Name="Éditeur de note" />
-          <GridSplitter x:Name="PreviewSplitter" Grid.Column="1" IsVisible="False" ResizeDirection="Columns" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+          <GridSplitter x:Name="PreviewSplitter" Grid.Column="1" Classes="v" IsVisible="False" ResizeDirection="Columns" />
           <views:MarkdownPreview x:Name="Preview" Grid.Column="2" IsVisible="False" AutomationProperties.Name="Aperçu mis en forme" />
         </Grid>
       </DockPanel>

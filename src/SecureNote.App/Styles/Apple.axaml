@@ -1,0 +1,149 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Apple-style look: soft rounded controls, thin separators, blue selection, system colours.
+       Colours come from Application.Resources (Apple.* brushes), so light and dark follow the system. -->
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource Apple.Window}" />
+  </Style>
+
+  <!-- Buttons: a soft grey fill, no border, pill-like corners -->
+  <Style Selector="Button">
+    <Setter Property="Padding" Value="14,7" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Button.accent">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- Icon buttons of the tool bar: transparent until hovered -->
+  <Style Selector="Button.tool, ToggleButton.tool">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="9,6" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="MinWidth" Value="36" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.tool Image, ToggleButton.tool Image">
+    <Setter Property="Width" Value="21" />
+    <Setter Property="Height" Value="21" />
+  </Style>
+  <Style Selector="Button.icon Image, ToggleButton.icon Image">
+    <Setter Property="Width" Value="17" />
+    <Setter Property="Height" Value="17" />
+  </Style>
+
+  <!-- Text fields -->
+  <Style Selector="TextBox">
+    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="MinHeight" Value="34" />
+  </Style>
+  <Style Selector="ComboBox">
+    <Setter Property="MinHeight" Value="34" />
+  </Style>
+  <Style Selector="CheckBox">
+    <Setter Property="Padding" Value="8,0,0,0" />
+  </Style>
+
+  <!-- Source list (tree): rounded rows, blue selection -->
+  <Style Selector="TreeViewItem">
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Margin" Value="0,1" />
+  </Style>
+  <Style Selector="ListBoxItem">
+    <Setter Property="Margin" Value="0,1" />
+    <Setter Property="Padding" Value="8,6" />
+  </Style>
+
+  <!-- Tabs: pills instead of an underline -->
+  <Style Selector="TabStripItem">
+    <Setter Property="Padding" Value="12,5" />
+    <Setter Property="Margin" Value="0,0,4,0" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="TabStripItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource ListBoxItemBackgroundPointerOver}" />
+  </Style>
+  <Style Selector="TabStripItem:selected">
+    <Setter Property="Background" Value="{DynamicResource Apple.Card}" />
+  </Style>
+  <Style Selector="TabStripItem /template/ Rectangle#PART_SelectedPipe">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="TabStripItem /template/ Border#PART_SelectedPipe">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- Cards -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource Apple.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Apple.Separator}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Padding" Value="22" />
+  </Style>
+
+  <!-- Typography -->
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="30" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.secondary">
+    <Setter Property="Foreground" Value="{DynamicResource Apple.TextSecondary}" />
+  </Style>
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource Apple.Danger}" />
+  </Style>
+  <Style Selector="TextBlock.notice">
+    <Setter Property="Foreground" Value="{DynamicResource Apple.Warning}" />
+  </Style>
+  <Style Selector="TextBlock.status">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource Apple.TextSecondary}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.save">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource Apple.Success}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.save.dirty">
+    <Setter Property="Foreground" Value="{DynamicResource Apple.Warning}" />
+  </Style>
+
+  <!-- Thin separators: a 1 px line inside a wider, invisible grab area -->
+  <Style Selector="GridSplitter.v">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent">
+          <Border Width="1" HorizontalAlignment="Center" Background="{DynamicResource Apple.Separator}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="GridSplitter.h">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent">
+          <Border Height="1" VerticalAlignment="Center" Background="{DynamicResource Apple.Separator}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Border.vsep">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Margin" Value="6,0" />
+    <Setter Property="Background" Value="{DynamicResource Apple.Separator}" />
+  </Style>
+</Styles>

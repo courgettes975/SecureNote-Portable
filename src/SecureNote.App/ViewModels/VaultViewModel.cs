@@ -30,7 +30,8 @@ public partial class TreeNodeViewModel : ObservableObject
     public Guid Id { get; }
     [ObservableProperty] private string _name;
     public ObservableCollection<TreeNodeViewModel> Children { get; } = [];
-    public string Icon => Kind switch { CatalogItemKind.Folder => "📁", CatalogItemKind.Notebook => "📓", _ => "📄" };
+    /// <summary>Name of the colour icon (see Styles/Icons.axaml).</summary>
+    public string IconKey => Kind switch { CatalogItemKind.Folder => "Folder", CatalogItemKind.Notebook => "Notebook", _ => "Note" };
 }
 
 /// <summary>One open note = one tab. The text lives in an AvaloniaEdit document until flushed to the session.</summary>
@@ -135,6 +136,8 @@ public partial class VaultViewModel : ObservableObject
 
     [ObservableProperty] private string _statusMessage = "";
     [ObservableProperty] private string _saveState = "";
+    /// <summary>Colours the save indicator (orange while changes are pending, green once saved).</summary>
+    [ObservableProperty] private bool _hasUnsavedChanges;
     [ObservableProperty] private string _caretStatus = "";
     [ObservableProperty] private double _editorFontSize;
     [ObservableProperty] private bool _wordWrap;
@@ -511,6 +514,7 @@ public partial class VaultViewModel : ObservableObject
     {
         bool dirty = Session.IsDirty || Tabs.Any(t => t.IsModified);
         SaveState = dirty ? "● Modifications non enregistrées" : "✔ Enregistré";
+        HasUnsavedChanges = dirty;
     }
 
     // ───────────────────────── encodings and line endings ─────────────────────────

@@ -20,3 +20,4 @@ prompt SecureNote.txt
 
 # Dossier de données créé à côté d un exécutable de développement
 /Data/
+.shots/

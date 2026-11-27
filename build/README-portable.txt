@@ -1,4 +1,4 @@
-SecureNote Portable 0.8.0
+SecureNote Portable 0.9.0
 =========================
 
 Bloc-notes chiffré, hors ligne, sans installation. Windows 10 / 11 x64.

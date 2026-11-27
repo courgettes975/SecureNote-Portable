@@ -16,7 +16,7 @@ namespace SecureNote.App.ViewModels;
 public sealed class AttachmentItemViewModel(AttachmentMeta meta)
 {
     public AttachmentMeta Meta { get; } = meta;
-    public string Icon => Meta.IsImage ? "🖼" : FileTypeDetector.HasActiveExtension(Meta.FileName) ? "⚠" : "📎";
+    public string IconKey => Meta.IsImage ? "Image" : FileTypeDetector.HasActiveExtension(Meta.FileName) ? "Warning" : "Paperclip";
     public string Name => Meta.FileName;
     public string Detail => $"{Meta.TypeDescription} — {FileTypeDetector.FormatSize(Meta.Size)}";
 }

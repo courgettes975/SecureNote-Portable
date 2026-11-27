@@ -1,5 +1,15 @@
 # Journal des modifications
 
+## [0.9.0] - 2026-11-27
+
+### Modifié
+* **Interface de type macOS** : coins arrondis, séparateurs fins, sélection bleue, cartes sur l'écran
+  d'accueil, onglets en pastilles, thèmes clair et sombre suivant le système.
+* **Icônes en couleur** (vectorielles, dessinées dans l'application, sans police ni image externe) pour
+  la barre d'outils, l'arborescence (dossier, carnet, note), les pièces jointes, la mise en forme et
+  l'état du coffre. Plus aucun emoji dans l'interface.
+* Indicateur d'enregistrement coloré (vert enregistré, orange modifications en attente).
+
 ## [0.8.0] - 2026-11-27
 
 ### Ajouté
