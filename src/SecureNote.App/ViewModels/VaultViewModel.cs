@@ -168,6 +168,7 @@ public partial class VaultViewModel : ObservableObject
     {
         RefreshStatus();
         RefreshAttachments();
+        OnPropertyChanged(nameof(IsRichNote));
     }
 
     // ───────────────────────── tree ─────────────────────────

@@ -101,6 +101,8 @@ déplacé vers un autre identifiant, un autre type, un autre coffre, sans échec
   Le corps d'un enregistrement est authentifié à sa lecture (étiquette AES-GCM) et par la vérification
   d'intégrité complète ; le bloc final authentifie dès l'ouverture la liste, l'ordre, les nonces et les
   étiquettes de tous les enregistrements.
+* Une **note enrichie** (`kind = Rich` dans le catalogue) garde son contenu dans le même enregistrement : c'est du
+  texte Markdown. Le format du coffre ne change pas (version 1).
 * Les enregistrements non modifiés sont **recopiés chiffrés tels quels** à la sauvegarde (pas de
   rechiffrement) ; les enregistrements supprimés disparaissent à la sauvegarde suivante (compactage
   implicite).

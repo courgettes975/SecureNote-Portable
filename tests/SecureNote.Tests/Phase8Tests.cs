@@ -117,7 +117,7 @@ public class Phase8Tests
 
         using var o = await VaultSession.OpenAsync(path, new UnlockRequest { Password = Pwd }, TestSupport.Services());
         Assert.Equal(count, o.Catalog.Notes.Count);
-        Assert.True(count >= 9);
+        Assert.True(count >= 10);
         Assert.Equal(2, o.Catalog.ActiveFolders.Count());
         Assert.Contains(o.Catalog.Notebooks, n => n.ParentNotebookId is not null);       // a sub-notebook
         Assert.Single(o.Catalog.TrashEntries());                                          // something to restore
@@ -129,6 +129,15 @@ public class Phase8Tests
         Assert.Empty(TxtTransfer.FindLossyNotes(o, notes, new TxtExportOptions()));
         var export = TxtTransfer.Export(o, notes, dir.File("out"), new TxtExportOptions { ExportAttachments = true, WriteIndex = true });
         Assert.Equal(notes.Count, export.FileCount);
+
+        // The formatting example is a rich note whose Markdown really contains a table and the styles it describes.
+        var formatted = o.Catalog.Notes.Single(n => n.Title == "Mise en forme et tableaux");
+        Assert.Equal(NoteKind.Rich, formatted.Kind);
+        var parsed = SecureNote.Core.Markdown.MarkdownParser.Parse(o.GetNoteText(formatted.Id));
+        var table = Assert.Single(parsed.Blocks.OfType<SecureNote.Core.Markdown.MdTableBlock>());
+        Assert.Equal(["Fruit", "Quantité", "Prix"], table.Table.Header);
+        Assert.Equal(2, table.Table.Rows.Count);
+        Assert.Contains(parsed.Lines, l => l.Kind == SecureNote.Core.Markdown.LineKind.Task && l.Checked);
 
         // The search example given in the welcome note finds the two recipes (and the welcome note that names the word).
         Assert.Equal(3, TxtTransfer.Search(o, notes, new SearchOptions("cannelle")).Select(h => h.Note.Id).Distinct().Count());

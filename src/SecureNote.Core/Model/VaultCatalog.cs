@@ -17,6 +17,9 @@ public enum CatalogItemKind
     Note = 2,
 }
 
+/// <summary>A place an item can be moved to: a folder root (<see cref="NotebookId"/> null) or a notebook.</summary>
+public sealed record MoveDestination(Guid FolderId, Guid? NotebookId, string Path);
+
 public sealed record TrashEntry(CatalogItemKind Kind, Guid Id, string Name, DateTimeOffset TrashedUtc);
 
 public sealed class FolderNode
@@ -174,6 +177,75 @@ public sealed class VaultCatalog
         var candidate = Make(" (copie)");
         for (int i = 2; taken.Contains(candidate); i++) candidate = Make($" (copie {i})");
         return candidate;
+    }
+
+    /// <summary>
+    /// Places where an item can be moved. For a note: every active notebook except its current one. For a notebook:
+    /// the root of every folder and every active notebook except itself, its sub-notebooks and its current place.
+    /// </summary>
+    public IReadOnlyList<MoveDestination> MoveDestinations(CatalogItemKind kind, Guid id)
+    {
+        if (kind == CatalogItemKind.Folder) return [];
+        var list = new List<MoveDestination>();
+        var excluded = kind == CatalogItemKind.Notebook ? DescendantNotebookIds(id).ToHashSet() : [];
+        NotebookNode? current = kind == CatalogItemKind.Notebook ? Notebooks.FirstOrDefault(n => n.Id == id) : null;
+        Guid? currentNotebook = kind == CatalogItemKind.Note ? FindNote(id).NotebookId : null;
+
+        foreach (var folder in ActiveFolders)
+        {
+            if (kind == CatalogItemKind.Notebook && !(current is not null && current.FolderId == folder.Id && current.ParentNotebookId is null))
+                list.Add(new MoveDestination(folder.Id, null, folder.Name + " (racine du dossier)"));
+            Walk(folder, null, folder.Name);
+        }
+        return list;
+
+        void Walk(FolderNode folder, Guid? parent, string path)
+        {
+            foreach (var nb in NotebooksOf(folder.Id, parent))
+            {
+                if (excluded.Contains(nb.Id)) continue;
+                var here = path + " › " + nb.Name;
+                bool isCurrentPlace = nb.Id == currentNotebook || (current is not null && current.ParentNotebookId == nb.Id);
+                if (!isCurrentPlace) list.Add(new MoveDestination(folder.Id, nb.Id, here));
+                Walk(folder, nb.Id, here);
+            }
+        }
+    }
+
+    /// <summary>Moves a note to another notebook (of any folder). Its attachments and versions follow it.</summary>
+    public void MoveNote(Guid noteId, Guid targetNotebookId)
+    {
+        var note = FindNote(noteId);
+        if (note.TrashedUtc is not null) throw new InvalidOperationException("Une note de la corbeille ne peut pas être déplacée : restaurez-la d'abord.");
+        var target = Notebooks.FirstOrDefault(n => n.Id == targetNotebookId && n.TrashedUtc is null)
+                     ?? throw new InvalidOperationException("Carnet de destination introuvable.");
+        if (note.NotebookId == target.Id) return;
+        note.NotebookId = target.Id;
+        note.SortOrder = Notes.Count(n => n.NotebookId == target.Id);
+    }
+
+    /// <summary>
+    /// Moves a notebook with everything it contains to another folder, and/or under another notebook of that folder
+    /// (<paramref name="targetParentNotebookId"/> null = directly in the folder). A notebook cannot go into itself or
+    /// into one of its own sub-notebooks.
+    /// </summary>
+    public void MoveNotebook(Guid notebookId, Guid targetFolderId, Guid? targetParentNotebookId)
+    {
+        var nb = Notebooks.FirstOrDefault(n => n.Id == notebookId) ?? throw new InvalidOperationException("Carnet introuvable.");
+        if (nb.TrashedUtc is not null) throw new InvalidOperationException("Un carnet de la corbeille ne peut pas être déplacé : restaurez-le d'abord.");
+        if (!Folders.Any(f => f.Id == targetFolderId && f.TrashedUtc is null)) throw new InvalidOperationException("Dossier de destination introuvable.");
+        var subtree = DescendantNotebookIds(nb.Id).ToList();
+        if (targetParentNotebookId is { } parentId)
+        {
+            var parent = Notebooks.FirstOrDefault(n => n.Id == parentId && n.TrashedUtc is null)
+                         ?? throw new InvalidOperationException("Carnet de destination introuvable.");
+            if (parent.FolderId != targetFolderId) throw new InvalidOperationException("Le carnet de destination n'appartient pas au dossier indiqué.");
+            if (subtree.Contains(parentId)) throw new InvalidOperationException("Un carnet ne peut pas être déplacé dans lui-même ni dans l'un de ses sous-carnets.");
+        }
+        if (nb.FolderId == targetFolderId && nb.ParentNotebookId == targetParentNotebookId) return;
+        foreach (var id in subtree) Notebooks.First(n => n.Id == id).FolderId = targetFolderId;
+        nb.ParentNotebookId = targetParentNotebookId;
+        nb.SortOrder = Notebooks.Count(n => n.FolderId == targetFolderId && n.ParentNotebookId == targetParentNotebookId);
     }
 
     /// <summary>Suggested title for a copy of a note: unique among the active notes of the same notebook.</summary>

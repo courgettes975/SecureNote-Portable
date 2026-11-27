@@ -124,4 +124,13 @@ internal sealed class FakeDialogs : DialogService
         Log.Add("settings");
         return Task.FromResult(SettingsHandler?.Invoke(settings) ?? false);
     }
+
+    // ── formatting ──
+    public Queue<(int Columns, int Rows)?> TableSizes { get; } = new();
+
+    public override Task<(int Columns, int Rows)?> TableSizeAsync()
+    {
+        Log.Add("table-size");
+        return Task.FromResult(TableSizes.Dequeue());
+    }
 }

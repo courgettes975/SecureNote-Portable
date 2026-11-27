@@ -24,9 +24,14 @@ public partial class VaultView : UserControl
         InitializeComponent();
         // In-note search / replace (Ctrl+F / Ctrl+H): case, whole word and regular expression options.
         _searchPanel = SearchPanel.Install(Editor);
+        InitializeFormatting();
 
         Editor.TextArea.Caret.PositionChanged += (_, _) => RefreshStatus();
-        Editor.TextChanged += (_, _) => RefreshStatus();
+        Editor.TextChanged += (_, _) =>
+        {
+            RefreshStatus();
+            OnDocumentTextChanged();
+        };
         Editor.TextArea.PropertyChanged += (_, e) =>
         {
             if (e.Property.Name == nameof(Editor.TextArea.OverstrikeMode)) RefreshStatus();
@@ -52,6 +57,7 @@ public partial class VaultView : UserControl
             _vm.PropertyChanged -= OnVmPropertyChanged;
             _vm.NavigateRequested -= OnNavigateRequested;
             _vm.InsertTextRequested -= OnInsertTextRequested;
+            _vm.FormatRequested -= OnFormatRequested;
         }
         _vm = vm;
         if (vm is null)
@@ -62,6 +68,7 @@ public partial class VaultView : UserControl
         vm.PropertyChanged += OnVmPropertyChanged;
         vm.NavigateRequested += OnNavigateRequested;
         vm.InsertTextRequested += OnInsertTextRequested;
+        vm.FormatRequested += OnFormatRequested;
         Editor.FontFamily = new FontFamily(vm.EditorFontFamily);
         BuildEncodingMenus(vm);
         ApplyEditorOptions();
@@ -96,6 +103,13 @@ public partial class VaultView : UserControl
             case nameof(VaultViewModel.SelectedTab):
                 ShowSelectedTab();
                 break;
+            case nameof(VaultViewModel.IsRichNote):
+            case nameof(VaultViewModel.ShowPreview):
+                UpdateFormattingMode();
+                break;
+            case nameof(VaultViewModel.EditorFontSize):
+                RenderPreview();
+                break;
             case nameof(VaultViewModel.ShowInvisibles):
             case nameof(VaultViewModel.ConvertTabsToSpaces):
             case nameof(VaultViewModel.TabWidth):
@@ -118,6 +132,7 @@ public partial class VaultView : UserControl
     private void ShowSelectedTab()
     {
         Editor.Document = _vm?.SelectedTab?.Document ?? _emptyDocument;
+        UpdateFormattingMode();
         RefreshStatus();
         if (_vm?.SelectedTab is not null) Editor.Focus();
     }

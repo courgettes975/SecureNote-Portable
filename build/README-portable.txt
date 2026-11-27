@@ -1,4 +1,4 @@
-SecureNote Portable 0.7.0
+SecureNote Portable 0.8.0
 =========================
 
 Bloc-notes chiffré, hors ligne, sans installation. Windows 10 / 11 x64.
@@ -34,6 +34,7 @@ IMPORTANT
 FONCTIONS PRINCIPALES
   Menu Sécurité     clés FIDO2 (FEITIAN, YubiKey), mot de passe, code de
                     récupération, vérification d'intégrité, renouvellement de clé
+  Menu Format       gras, italique, listes, titres, tableaux (notes enrichies en Markdown)
   Menu Encodage     « Interpréter comme », « Convertir vers », BOM, fins de ligne
   Menu Exportation  TXT et PDF (chiffrement AES-256 en option)
   Menu Outils       paramètres, effacement du journal

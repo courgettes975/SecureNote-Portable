@@ -145,7 +145,7 @@ public sealed class CopyUiTests : IDisposable
         var (vm, view, _, _) = Open();
         var tree = view.GetVisualDescendants().OfType<TreeView>().Single();
         var menu = Assert.IsType<ContextMenu>(tree.ContextMenu);
-        Assert.Equal(["Renommer", "Dupliquer…", "Mettre à la corbeille"], menu.Items.OfType<MenuItem>().Select(i => i.Header as string));
+        Assert.Equal(["Renommer", "Dupliquer…", "Déplacer vers…", "Mettre à la corbeille"], menu.Items.OfType<MenuItem>().Select(i => i.Header as string));
         Assert.Contains(tree.KeyBindings, k => k.Gesture.Key == Avalonia.Input.Key.Delete);
         vm.SaveAndClose();
     }

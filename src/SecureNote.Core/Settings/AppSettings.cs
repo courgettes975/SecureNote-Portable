@@ -25,7 +25,11 @@ public sealed class AppSettings
     /// <summary>Ask Windows to hide the window from screenshots and screen recording.</summary>
     public bool ExcludeFromScreenCapture { get; set; }
     public SafeLogLevel LogLevel { get; set; } = SafeLogLevel.Warning;
-    public string EditorFontFamily { get; set; } = "Cascadia Mono, Consolas, Courier New";
+    /// <summary>Consolas first: it has real bold and italic faces, which rich-note formatting needs.</summary>
+    public const string DefaultFontFamily = "Consolas, Cascadia Mono, Courier New";
+    private const string PreviousDefaultFontFamily = "Cascadia Mono, Consolas, Courier New";
+
+    public string EditorFontFamily { get; set; } = DefaultFontFamily;
     public double EditorFontSize { get; set; } = 14;
     public bool WordWrap { get; set; } = true;
     public bool ShowInvisibles { get; set; }
@@ -43,7 +47,13 @@ public sealed class AppSettings
         try
         {
             if (File.Exists(file))
-                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(file), s_json) ?? new AppSettings();
+            {
+                var loaded = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(file), s_json) ?? new AppSettings();
+                // The former default font has no usable bold face (variable font): formatting would not show.
+                if (string.Equals(loaded.EditorFontFamily, PreviousDefaultFontFamily, StringComparison.Ordinal))
+                    loaded.EditorFontFamily = DefaultFontFamily;
+                return loaded;
+            }
         }
         catch (JsonException) { }
         catch (IOException) { }

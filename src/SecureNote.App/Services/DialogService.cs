@@ -96,6 +96,20 @@ public partial class DialogService
         };
     }
 
+    /// <summary>Size of a new table: columns and body rows (the header row is always added). Null = cancelled.</summary>
+    public virtual async Task<(int Columns, int Rows)?> TableSizeAsync()
+    {
+        var columns = new NumericUpDown { Value = 3, Minimum = 1, Maximum = Core.Markdown.MarkdownTables.MaxColumns, Increment = 1, FormatString = "0", MinWidth = 120 };
+        var rows = new NumericUpDown { Value = 3, Minimum = 0, Maximum = Core.Markdown.MarkdownTables.MaxRows, Increment = 1, FormatString = "0", MinWidth = 120 };
+        var panel = new StackPanel { Spacing = 8 };
+        panel.Children.Add(new TextBlock { Text = "Colonnes" });
+        panel.Children.Add(columns);
+        panel.Children.Add(new TextBlock { Text = "Lignes (sans la ligne d'en-tête)" });
+        panel.Children.Add(rows);
+        int r = await ShowAsync("Insérer un tableau", "Le tableau est inséré après la ligne du curseur ; les colonnes et les lignes se modifient ensuite depuis le menu Format.", panel, ["Insérer", "Annuler"], _ => true);
+        return r == 0 ? ((int)(columns.Value ?? 3), (int)(rows.Value ?? 3)) : null;
+    }
+
     public virtual async Task<string?> PickVaultFileAsync(string startFolder)
     {
         var sp = RequireOwner().StorageProvider;

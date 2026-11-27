@@ -1,5 +1,39 @@
 # Journal des modifications
 
+## [0.8.0] - 2026-11-27
+
+### Ajouté
+* **Déplacer** une note vers un autre carnet, ou un carnet (avec tout son contenu) vers un autre dossier ou
+  sous un autre carnet : touche F6, menu Carnet ou clic droit. Les cycles sont refusés. Les pièces jointes et
+  les versions suivent la note.
+* **Notes enrichies en Markdown** : gras, italique, barré, code, titres, listes à puces, numérotées et de
+  tâches, citations, ligne horizontale, retraits, effacement de la mise en forme. Barre d'outils, menu
+  Format, Ctrl+B et Ctrl+I. Le texte est dessiné avec sa mise en forme pendant la saisie (repères
+  atténués). Une note en texte brut ne devient enrichie qu'après confirmation.
+* **Tableaux** : insertion, alignement automatique des colonnes (largeur des caractères larges comprise),
+  ajout et suppression de lignes et de colonnes, alignement par colonne, barres échappées.
+* **Aperçu** mis en forme à côté du texte, avec les tableaux et les images de la note.
+* **Export PDF** des notes enrichies avec leur mise en forme : titres, styles, listes, citations, code et
+  tableaux (en-tête répété d'une page à l'autre).
+* Note de démonstration « Mise en forme et tableaux ». 75 nouveaux tests (250 au total).
+
+### Modifié
+* Police par défaut de l'éditeur : Consolas d'abord. Cascadia Mono est une police variable dont le gras ne
+  s'affichait pas. Un réglage enregistré avec l'ancien défaut est migré ; une police choisie est conservée.
+* Les notes enrichies existantes (celles qui ont des pièces jointes) sont désormais affichées comme du Markdown.
+
+### Corrigé avant publication (trouvé par captures d'écran)
+* L'aperçu s'affichait par-dessus l'éditeur au lieu d'à côté.
+* Le gras n'apparaissait pas dans l'éditeur avec la police par défaut.
+
+### Limites
+* Pas de soulignement, de couleur ni de taille de police par mot. Le barré est imprimé en gris dans le PDF
+  (la bibliothèque PDF n'a pas de texte barré).
+* Une note enrichie s'exporte en TXT avec ses repères Markdown.
+* Le déplacement se fait par une liste de destinations, pas par glisser-déposer.
+* Les raccourcis Ctrl+B et Ctrl+I et les boutons de la barre d'outils sont testés par les commandes et par
+  des captures d'écran sans écran réel, pas par des frappes physiques.
+
 ## [0.7.0] - 2026-11-26
 
 ### Ajouté

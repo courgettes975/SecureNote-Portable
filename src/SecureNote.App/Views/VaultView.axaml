@@ -3,11 +3,14 @@
              xmlns:vm="using:SecureNote.App.ViewModels"
              xmlns:txt="using:SecureNote.Core.Text"
              xmlns:ae="using:AvaloniaEdit"
+             xmlns:views="using:SecureNote.App.Views"
              x:Class="SecureNote.App.Views.VaultView"
              x:DataType="vm:VaultViewModel">
   <UserControl.KeyBindings>
     <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" />
     <KeyBinding Gesture="Ctrl+L" Command="{Binding LockCommand}" />
+    <KeyBinding Gesture="Ctrl+B" Command="{Binding FormatCommand}" CommandParameter="bold" />
+    <KeyBinding Gesture="Ctrl+I" Command="{Binding FormatCommand}" CommandParameter="italic" />
     <KeyBinding Gesture="Ctrl+N" Command="{Binding NewNoteCommand}" />
     <KeyBinding Gesture="Ctrl+W" Command="{Binding CloseCurrentTabCommand}" />
     <KeyBinding Gesture="Ctrl+Tab" Command="{Binding NextTabCommand}" />
@@ -20,6 +23,7 @@
     <KeyBinding Gesture="Ctrl+G" Command="{Binding GoToLineCommand}" />
     <KeyBinding Gesture="Ctrl+P" Command="{Binding ExportCurrentNoteCommand}" />
     <KeyBinding Gesture="F2" Command="{Binding RenameCommand}" />
+    <KeyBinding Gesture="F6" Command="{Binding MoveCommand}" />
   </UserControl.KeyBindings>
 
   <DockPanel>
@@ -66,6 +70,41 @@
         <MenuItem Header="Onglet _suivant" InputGesture="Ctrl+Tab" Command="{Binding NextTabCommand}" />
         <MenuItem Header="Onglet _précédent" InputGesture="Ctrl+Shift+Tab" Command="{Binding PreviousTabCommand}" />
       </MenuItem>
+      <MenuItem Header="F_ormat">
+        <MenuItem Header="_Gras" InputGesture="Ctrl+B" Command="{Binding FormatCommand}" CommandParameter="bold" />
+        <MenuItem Header="_Italique" InputGesture="Ctrl+I" Command="{Binding FormatCommand}" CommandParameter="italic" />
+        <MenuItem Header="_Barré" Command="{Binding FormatCommand}" CommandParameter="strike" />
+        <MenuItem Header="_Code" Command="{Binding FormatCommand}" CommandParameter="code" />
+        <Separator />
+        <MenuItem Header="Titre _1" Command="{Binding FormatCommand}" CommandParameter="h1" />
+        <MenuItem Header="Titre _2" Command="{Binding FormatCommand}" CommandParameter="h2" />
+        <MenuItem Header="Titre _3" Command="{Binding FormatCommand}" CommandParameter="h3" />
+        <MenuItem Header="Pas de _titre" Command="{Binding FormatCommand}" CommandParameter="h0" />
+        <Separator />
+        <MenuItem Header="Liste à _puces" Command="{Binding FormatCommand}" CommandParameter="bullet" />
+        <MenuItem Header="Liste _numérotée" Command="{Binding FormatCommand}" CommandParameter="numbered" />
+        <MenuItem Header="Liste de _tâches" Command="{Binding FormatCommand}" CommandParameter="task" />
+        <MenuItem Header="C_itation" Command="{Binding FormatCommand}" CommandParameter="quote" />
+        <MenuItem Header="Ligne _horizontale" Command="{Binding FormatCommand}" CommandParameter="rule" />
+        <MenuItem Header="_Augmenter le retrait" Command="{Binding FormatCommand}" CommandParameter="indent" />
+        <MenuItem Header="_Diminuer le retrait" Command="{Binding FormatCommand}" CommandParameter="outdent" />
+        <MenuItem Header="_Effacer la mise en forme" Command="{Binding FormatCommand}" CommandParameter="clear" />
+        <Separator />
+        <MenuItem Header="Ta_bleau">
+        <MenuItem Header="_Insérer un tableau…" Command="{Binding FormatCommand}" CommandParameter="table-insert" />
+        <MenuItem Header="_Aligner les colonnes (mettre en forme)" Command="{Binding FormatCommand}" CommandParameter="table-format" />
+        <MenuItem Header="Ajouter une _ligne" Command="{Binding FormatCommand}" CommandParameter="table-addrow" />
+        <MenuItem Header="Ajouter une _colonne" Command="{Binding FormatCommand}" CommandParameter="table-addcol" />
+        <MenuItem Header="Supprimer la l_igne" Command="{Binding FormatCommand}" CommandParameter="table-delrow" />
+        <MenuItem Header="Supprimer la co_lonne" Command="{Binding FormatCommand}" CommandParameter="table-delcol" />
+        <MenuItem Header="Colonne à gau_che" Command="{Binding FormatCommand}" CommandParameter="table-left" />
+        <MenuItem Header="Colonne c_entrée" Command="{Binding FormatCommand}" CommandParameter="table-center" />
+        <MenuItem Header="Colonne à _droite" Command="{Binding FormatCommand}" CommandParameter="table-right" />
+        </MenuItem>
+        <Separator />
+        <MenuItem Header="Afficher l'a_perçu mis en forme" ToggleType="CheckBox" IsChecked="{Binding ShowPreview}" />
+        <MenuItem Header="Repasser la note en _texte brut…" Command="{Binding ConvertToPlainCommand}" />
+      </MenuItem>
       <MenuItem Header="E_ncodage">
         <!-- Two clearly distinct operations; sub-menus are filled in code-behind from EncodingCatalog. -->
         <MenuItem x:Name="InterpretMenu" Header="_Interpréter comme… (relire les mêmes octets, sans conversion)" />
@@ -84,6 +123,7 @@
         <Separator />
         <MenuItem Header="_Renommer" InputGesture="F2" Command="{Binding RenameCommand}" />
         <MenuItem Header="_Dupliquer la note ou le carnet…" Command="{Binding DuplicateCommand}" />
+        <MenuItem Header="Dép_lacer vers un autre carnet ou dossier…" Command="{Binding MoveCommand}" />
         <MenuItem Header="_Mettre à la corbeille" InputGesture="Delete" Command="{Binding TrashCommand}" />
         <MenuItem Header="C_orbeille…" Command="{Binding TrashBinCommand}" />
         <Separator />
@@ -152,6 +192,7 @@
             <ContextMenu>
               <MenuItem Header="Renommer" InputGesture="F2" Command="{Binding RenameCommand}" />
               <MenuItem Header="Dupliquer…" Command="{Binding DuplicateCommand}" />
+              <MenuItem Header="Déplacer vers…" Command="{Binding MoveCommand}" />
               <MenuItem Header="Mettre à la corbeille" InputGesture="Delete" Command="{Binding TrashCommand}" />
             </ContextMenu>
           </TreeView.ContextMenu>
@@ -263,13 +304,52 @@
             </DataTemplate>
           </TabStrip.ItemTemplate>
         </TabStrip>
-        <Grid>
+        <Border DockPanel.Dock="Top" IsVisible="{Binding HasOpenTab}" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,0,0,1" Padding="6,3">
+          <WrapPanel>
+          <Button Content="G" Command="{Binding FormatCommand}" CommandParameter="bold" ToolTip.Tip="Gras (Ctrl+B)" AutomationProperties.Name="Gras (Ctrl+B)" Padding="9,3" MinWidth="32" FontWeight="Bold" />
+          <Button Content="I" Command="{Binding FormatCommand}" CommandParameter="italic" ToolTip.Tip="Italique (Ctrl+I)" AutomationProperties.Name="Italique (Ctrl+I)" Padding="9,3" MinWidth="32" FontStyle="Italic" />
+          <Button Command="{Binding FormatCommand}" CommandParameter="strike" ToolTip.Tip="Barré" AutomationProperties.Name="Barré" Padding="9,3" MinWidth="32">
+            <TextBlock Text="S" TextDecorations="Strikethrough" />
+          </Button>
+          <Button Content="&lt;/&gt;" Command="{Binding FormatCommand}" CommandParameter="code" ToolTip.Tip="Code" AutomationProperties.Name="Code" Padding="9,3" MinWidth="32" />
+          <Button Content="T1" Command="{Binding FormatCommand}" CommandParameter="h1" ToolTip.Tip="Titre 1" AutomationProperties.Name="Titre 1" Padding="9,3" MinWidth="32" />
+          <Button Content="T2" Command="{Binding FormatCommand}" CommandParameter="h2" ToolTip.Tip="Titre 2" AutomationProperties.Name="Titre 2" Padding="9,3" MinWidth="32" />
+          <Button Content="T3" Command="{Binding FormatCommand}" CommandParameter="h3" ToolTip.Tip="Titre 3" AutomationProperties.Name="Titre 3" Padding="9,3" MinWidth="32" />
+          <Button Content="•" Command="{Binding FormatCommand}" CommandParameter="bullet" ToolTip.Tip="Liste à puces" AutomationProperties.Name="Liste à puces" Padding="9,3" MinWidth="32" />
+          <Button Content="1." Command="{Binding FormatCommand}" CommandParameter="numbered" ToolTip.Tip="Liste numérotée" AutomationProperties.Name="Liste numérotée" Padding="9,3" MinWidth="32" />
+          <Button Content="☑" Command="{Binding FormatCommand}" CommandParameter="task" ToolTip.Tip="Liste de tâches" AutomationProperties.Name="Liste de tâches" Padding="9,3" MinWidth="32" />
+          <Button Content="❝" Command="{Binding FormatCommand}" CommandParameter="quote" ToolTip.Tip="Citation" AutomationProperties.Name="Citation" Padding="9,3" MinWidth="32" />
+          <Button Content="―" Command="{Binding FormatCommand}" CommandParameter="rule" ToolTip.Tip="Ligne horizontale" AutomationProperties.Name="Ligne horizontale" Padding="9,3" MinWidth="32" />
+          <Button Content="▦ Tableau ▾" Padding="9,3" ToolTip.Tip="Tableaux" AutomationProperties.Name="Tableaux">
+            <Button.Flyout>
+              <MenuFlyout>
+                <MenuItem Header="Insérer un tableau…" Command="{Binding FormatCommand}" CommandParameter="table-insert" />
+                <MenuItem Header="Aligner les colonnes" Command="{Binding FormatCommand}" CommandParameter="table-format" />
+                <Separator />
+                <MenuItem Header="Ajouter une ligne" Command="{Binding FormatCommand}" CommandParameter="table-addrow" />
+                <MenuItem Header="Ajouter une colonne" Command="{Binding FormatCommand}" CommandParameter="table-addcol" />
+                <MenuItem Header="Supprimer la ligne" Command="{Binding FormatCommand}" CommandParameter="table-delrow" />
+                <MenuItem Header="Supprimer la colonne" Command="{Binding FormatCommand}" CommandParameter="table-delcol" />
+                <Separator />
+                <MenuItem Header="Colonne à gauche" Command="{Binding FormatCommand}" CommandParameter="table-left" />
+                <MenuItem Header="Colonne centrée" Command="{Binding FormatCommand}" CommandParameter="table-center" />
+                <MenuItem Header="Colonne à droite" Command="{Binding FormatCommand}" CommandParameter="table-right" />
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+          <ToggleButton Content="👁 Aperçu" IsChecked="{Binding ShowPreview}" Padding="9,3" Margin="6,0,0,0" ToolTip.Tip="Afficher l'aperçu mis en forme à côté du texte" AutomationProperties.Name="Aperçu mis en forme" />
+        </WrapPanel>
+        </Border>
+        <!-- Three fixed columns: editor | splitter | preview. The preview columns have width 0 until the preview is shown. -->
+        <Grid x:Name="EditorHost" ColumnDefinitions="*,0,0">
           <TextBlock Text="Ouvrez une note (double-clic) ou créez-en une dans un carnet."
                      IsVisible="{Binding !HasOpenTab}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6" />
-          <ae:TextEditor x:Name="Editor" IsVisible="{Binding HasOpenTab}" ShowLineNumbers="True"
+          <ae:TextEditor x:Name="Editor" Grid.Column="0" IsVisible="{Binding HasOpenTab}" ShowLineNumbers="True"
                          FontSize="{Binding EditorFontSize}" WordWrap="{Binding WordWrap}"
                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                          AutomationProperties.Name="Éditeur de note" />
+          <GridSplitter x:Name="PreviewSplitter" Grid.Column="1" IsVisible="False" ResizeDirection="Columns" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+          <views:MarkdownPreview x:Name="Preview" Grid.Column="2" IsVisible="False" AutomationProperties.Name="Aperçu mis en forme" />
         </Grid>
       </DockPanel>
     </Grid>

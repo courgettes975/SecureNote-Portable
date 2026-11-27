@@ -26,8 +26,14 @@ namespace SecureNote.App.Tests;
 
 public static class TestAppBuilder
 {
-    public static AppBuilder BuildAvaloniaApp() =>
-        AppBuilder.Configure<SecureNote.App.App>().UseHeadless(new AvaloniaHeadlessPlatformOptions());
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        var builder = AppBuilder.Configure<SecureNote.App.App>();
+        // With SN_UI_SHOTS set, real rendering (Skia) is enabled so that screenshots can be captured for a visual check.
+        return Environment.GetEnvironmentVariable("SN_UI_SHOTS") is { Length: > 0 }
+            ? builder.UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
+            : builder.UseHeadless(new AvaloniaHeadlessPlatformOptions());
+    }
 }
 
 public sealed class UiTests : IDisposable

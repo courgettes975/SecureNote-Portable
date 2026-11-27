@@ -176,7 +176,8 @@ public static partial class PdfExporter
             var placed = new HashSet<Guid>();
             var text = session.GetNoteText(note.Id);
 
-            foreach (var rawLine in text.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n').Split('\n'))
+            // One source line: text, with each image marker replaced by the image. addText prints a piece of text.
+            void EmitLine(string rawLine, Action<string> addText)
             {
                 int last = 0;
                 bool wroteText = false;
@@ -184,13 +185,25 @@ public static partial class PdfExporter
                 {
                     var image = images.FirstOrDefault(a => string.Equals(a.FileName, m.Groups["name"].Value.Trim(), StringComparison.OrdinalIgnoreCase));
                     if (image is null) continue; // not a marker of this note: printed as plain text
-                    if (m.Index > last) { AddTextLine(section, rawLine[last..m.Index]); wroteText = true; }
+                    if (m.Index > last) { addText(rawLine[last..m.Index]); wroteText = true; }
                     last = m.Index + m.Length;
                     placed.Add(image.Id);
                     if (options.IncludeImages && AddImage(section, session, image, textWidth, options, imageConverter, warnings)) imageCount++;
                     wroteText = true;
                 }
-                if (last < rawLine.Length || !wroteText) AddTextLine(section, rawLine[last..]);
+                if (last < rawLine.Length || !wroteText) addText(rawLine[last..]);
+            }
+
+            double baseSize = normal.Font.Size.Point;
+            if (note.Kind == NoteKind.Rich)
+            {
+                // Rich notes are Markdown: styles, headings, lists, quotes, code and tables are rendered.
+                RenderMarkdown(section, text, baseSize, textWidth, line => EmitLine(line, piece => AddMarkdownText(section, piece, baseSize)));
+            }
+            else
+            {
+                foreach (var rawLine in text.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n').Split('\n'))
+                    EmitLine(rawLine, piece => AddTextLine(section, piece));
             }
 
             // Images that have no marker in the text are appended after the note.

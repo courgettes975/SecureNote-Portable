@@ -45,6 +45,7 @@ l'arborescence ou par le menu Carnet :
 |---|---|---|
 | Renommer | F2 | Une note ouverte garde son onglet et prend le nouveau titre |
 | Dupliquer | menu Carnet ou clic droit | Le nom « X (copie) » est proposé et modifiable. Une note est copiée avec son texte, son encodage, ses fins de ligne et ses pièces jointes. Un carnet est copié avec ses sous-carnets, ses notes et leurs pièces jointes ; ce qui est dans la corbeille n'est pas copié |
+| Déplacer | F6 | Choisir la destination dans la liste : une note va dans un autre carnet (de n'importe quel dossier) ; un carnet va dans un autre dossier ou sous un autre carnet, avec ses sous-carnets, ses notes et leurs pièces jointes. Un carnet ne peut pas aller dans lui-même ni dans un de ses sous-carnets |
 | Supprimer | Suppr | Place l'élément dans la corbeille après confirmation |
 
 La copie est indépendante de l'original (pièces jointes rechiffrées sous de nouveaux identifiants) ; le
@@ -72,6 +73,30 @@ La barre d'état affiche : `Ligne 24 | Col. 16 | 1 284 caractères | UTF-8 | CRL
 contenu d'une note garde l'ancien (20 par note). *Versions de la note ouverte…* permet l'aperçu et la
 restauration dans l'éditeur.
 
+### Mise en forme et tableaux (notes enrichies)
+Le menu **Format** et la barre d'outils au-dessus du texte mettent une note en forme : **gras** (Ctrl+B),
+*italique* (Ctrl+I), ~~barré~~, `code`, titres 1 à 3, listes à puces, numérotées et de tâches,
+citations, ligne horizontale, retrait des listes, effacement de la mise en forme.
+
+* **Une note enrichie est du texte Markdown** : `**gras**`, `*italique*`, `# Titre`, `- puce`, `> citation`,
+  `| tableau |`. Les repères restent dans le texte, atténués, tandis que le texte est dessiné avec sa mise
+  en forme. Tout reste du texte : recherche, versions, encodages et export TXT fonctionnent comme avant.
+* Une note en **texte brut** n'est jamais transformée sans votre accord : la première mise en forme
+  demande confirmation. Le texte déjà écrit est alors lu avec la syntaxe Markdown (`*mot*` s'affiche en
+  italique). *Format › Repasser la note en texte brut* revient en arrière, sauf si la note a des pièces jointes.
+* Sans sélection, la commande agit sur le mot au curseur ; sur plusieurs lignes, ligne par ligne.
+  Chaque commande est une seule étape pour Ctrl+Z.
+* **Aperçu** (bouton ou Format › Afficher l'aperçu) : le rendu mis en forme à côté du texte, avec les
+  tableaux et les images de la note.
+
+**Tableaux** : Format › Tableau (ou le bouton Tableau) permet d'insérer un tableau (colonnes et lignes à
+choisir), d'aligner les colonnes d'après leur contenu, d'ajouter ou de supprimer la ligne ou la colonne du
+curseur, et d'aligner une colonne à gauche, au centre ou à droite. Le tableau reste un tableau Markdown à
+barres verticales, lisible tel quel. Une barre verticale dans une cellule s'écrit `\|`.
+
+Limites : pas de soulignement, de couleur ni de taille de police par mot ; en PDF, le texte barré est
+imprimé en gris ; les images ne s'affichent pas dans l'éditeur mais dans l'aperçu et dans le PDF.
+
 ## 7.6 Encodages
 Le menu **Encodage** sépare deux opérations qu'il ne faut pas confondre :
 
@@ -89,6 +114,8 @@ Le même menu gère le BOM et les fins de ligne CRLF / LF / CR.
 * **Exporter en TXT** (menu Exportation) : note, sélection ou coffre entier ; encodage, BOM, fins de
   ligne, arborescence, index, pièces jointes.
 * **Exporter en PDF** : mise en page au choix ; un mot de passe d'ouverture chiffre le PDF en AES-256.
+  Une note enrichie est imprimée avec sa mise en forme (titres, listes, citations, tableaux).
+* Une note enrichie s'exporte en **TXT** avec ses repères Markdown (`**`, `#`, `|`…).
 
 > Un fichier TXT, un PDF sans mot de passe ou une pièce jointe extraite ne sont **plus protégés**.
 > Supprimez-les après usage.

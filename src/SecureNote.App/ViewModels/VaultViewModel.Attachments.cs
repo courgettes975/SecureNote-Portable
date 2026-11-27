@@ -145,18 +145,23 @@ public partial class VaultViewModel
     }
 
     /// <summary>A plain-text note is never turned into a rich note silently.</summary>
-    private async Task<bool> EnsureRichNoteAsync(NoteTabViewModel tab)
+    private async Task<bool> EnsureRichNoteAsync(NoteTabViewModel tab, bool forFormatting = false)
     {
         if (tab.Meta.Kind == NoteKind.Rich) return true;
-        if (!await _dialogs.ConfirmAsync("Note en texte brut",
-                $"« {tab.Title} » est une note en texte brut. Lui ajouter des images ou des pièces jointes en fait une note enrichie : "
-                + "son texte reste identique et exportable en TXT, mais les fichiers joints n'existent que dans le coffre.\n\nConvertir en note enrichie ?",
-                "Convertir", "Annuler"))
+        var message = forFormatting
+            ? $"« {tab.Title} » est une note en texte brut. La mettre en forme (gras, listes, tableaux…) en fait une note enrichie : son contenu reste du texte "
+              + "(syntaxe Markdown : **gras**, *italique*, - puces, | tableaux |) et s'exporte en TXT avec ces repères.\n\n"
+              + "Le texte déjà écrit sera interprété avec cette syntaxe : par exemple *mot* s'affichera en italique.\n\nConvertir en note enrichie ?"
+            : $"« {tab.Title} » est une note en texte brut. Lui ajouter des images ou des pièces jointes en fait une note enrichie : "
+              + "son texte reste identique et exportable en TXT, mais les fichiers joints n'existent que dans le coffre.\n\n"
+              + "Le texte est alors interprété avec la syntaxe Markdown (par exemple *mot* s'affichera en italique).\n\nConvertir en note enrichie ?";
+        if (!await _dialogs.ConfirmAsync("Note en texte brut", message, "Convertir", "Annuler"))
         {
             return false;
         }
         tab.Meta.Kind = NoteKind.Rich;
         Session.MarkCatalogChanged();
+        OnPropertyChanged(nameof(IsRichNote));
         return true;
     }
 

@@ -60,6 +60,32 @@ public static class DemoData
             5. Les exports TXT, les PDF sans mot de passe et les pièces jointes extraites ne sont plus chiffrés.
             """);
 
+        Add(start, "Mise en forme et tableaux", """
+            # Mise en forme et tableaux
+
+            Cette note est une « note enrichie » : son texte est du **Markdown**, affiché avec sa mise en forme.
+            Barre d'outils : **gras** (Ctrl+B), *italique* (Ctrl+I), ~~barré~~, `code`, titres, listes, citations.
+
+            ## Listes
+            - une puce
+              - une sous-puce
+            1. un premier point
+            2. un second point
+            - [x] une tâche faite
+            - [ ] une tâche à faire
+
+            ## Tableau
+            | Fruit | Quantité | Prix |
+            |:--|--:|--:|
+            | Pommes | 12 | 3,50 € |
+            | Poires | 8 | 4,20 € |
+
+            Menu Format › Tableau : ajouter ou supprimer des lignes et des colonnes, aligner. Le bouton Aperçu
+            affiche le rendu à côté du texte.
+
+            > Les repères (**, #, -, |) restent dans le texte : il s'exporte en TXT tel quel et en PDF avec sa mise en forme.
+            """, note => note.Kind = NoteKind.Rich);
+
         var attachments = Add(start, "Pièces jointes et images", """
             Cette note est une « note enrichie » : elle possède une pièce jointe, visible dans le panneau de droite.
 
