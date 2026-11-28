@@ -49,7 +49,7 @@ Messages possibles et signification :
   Comptes › Options de connexion › Clé de sécurité, ou l'outil FEITIAN).
 * `hmac-secret` : **non présumé**. Il est constaté à l'enregistrement ; si la clé ne l'active pas, le
   logiciel le dit et n'ajoute pas la clé.
-* PIV, OpenPGP, OTP : non utilisés. Le challenge-response de type Yubico n'existe pas sur cette clé.
+* PIV, OpenPGP, OTP : non utilisés. Le challenge-response de type Yubico n'existe pas sur cette clé. Lors de l'essai de la sonde PC/SC (diagnostic, SELECT seul), elle n'est pas apparue comme lecteur (branchement non confirmé à ce moment).
 * Le modèle n'est pas identifié par nom (table d'AAGUID FEITIAN non vérifiée) : l'AAGUID brut est
   affiché lorsqu'il est communiqué.
 
@@ -57,7 +57,7 @@ Messages possibles et signification :
 
 | Modèle | FIDO2 hmac-secret (Phase 4) | PIV (Phase 6) | Challenge-response (Phase 6) |
 |---|---|---|---|
-| YubiKey 5 / 5 NFC / 5C / 5Ci | Attendu, **constaté à l'enregistrement** | Prévu | Prévu si un emplacement OTP est configuré |
+| YubiKey 5 / 5 NFC / 5C / 5Ci | Attendu, **constaté à l'enregistrement** | Détection seule (PC/SC) ; déverrouillage non proposé | Détection de l'applet seule ; déverrouillage non proposé |
 | YubiKey Bio (édition FIDO) | Attendu, constaté à l'enregistrement | Non | Non |
 | Security Key (bleue) | Attendu, constaté à l'enregistrement | Non | Non |
 | YubiKey 4 / NEO | **Non** (U2F seulement) : refusée proprement | Prévu | Prévu |

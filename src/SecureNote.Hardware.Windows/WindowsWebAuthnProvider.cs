@@ -97,9 +97,9 @@ public sealed class WindowsWebAuthnProvider : IHardwareKeyProvider
                     new(HardwareCapability.Fido2, CapabilityState.Supported, "Interface FIDO (HID F1D0) présente."),
                     new(HardwareCapability.HmacSecret, CapabilityState.Unknown, "Constaté seulement à l'enregistrement de la clé."),
                     new(HardwareCapability.UserVerificationBiometric, CapabilityState.Unknown, "Non lisible sans interroger la clé."),
-                    new(HardwareCapability.Piv, CapabilityState.Unknown, "Non vérifié (phase 6)."),
+                    new(HardwareCapability.Piv, CapabilityState.Unknown, "Voir la section « Cartes à puce PIV » ci-dessous."),
                     new(HardwareCapability.ChallengeResponse, key.VendorId == "1050" ? CapabilityState.Unknown : CapabilityState.NotSupported,
-                        key.VendorId == "1050" ? "Possible sur certaines YubiKey ; non vérifié (phase 6)." : "Fonction propre aux YubiKey."),
+                        key.VendorId == "1050" ? "Possible sur certaines YubiKey ; voir la section « Cartes à puce PIV » ci-dessous." : "Fonction propre aux YubiKey."),
                 ],
                 ["Détection par les propriétés USB : le modèle exact et le firmware ne sont pas lisibles sans droits administrateur."]));
         }

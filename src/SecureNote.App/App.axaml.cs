@@ -11,6 +11,7 @@ using SecureNote.Core.Portable;
 using SecureNote.Core.Settings;
 using SecureNote.Core.Text;
 using SecureNote.Hardware;
+using SecureNote.Hardware.SmartCard;
 using SecureNote.Hardware.Windows;
 using SecureNote.Vault;
 using SecureNote.Vault.Storage;
@@ -80,6 +81,8 @@ public partial class App : Application
             var webAuthn = new WindowsWebAuthnProvider();
             providers.Add(webAuthn);
             sc.AddSingleton(webAuthn);
+            // Read-only PIV / YubiKey OTP detection (SELECT only): appears in the diagnostic, never as an unlock method.
+            providers.Add(new SmartCardProbeProvider(new WinscardBus()));
         }
         sc.AddSingleton(VaultCryptoServices.CreateDefault(providers));
 

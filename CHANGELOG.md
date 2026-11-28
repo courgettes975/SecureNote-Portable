@@ -1,5 +1,18 @@
 # Journal des modifications
 
+## [0.10.0] - 2026-11-28
+
+### Ajouté (phase 6, périmètre réduit)
+* **Détection PIV et YubiKey OTP par PC/SC** (`winscard.dll`, sans droits administrateur) dans le
+  diagnostic des clés : commandes SELECT uniquement, lecture seule, ni PIN ni toucher demandés.
+* Essai réel sur ce PC : le lecteur virtuel « Windows Hello for Business » répond, sans applet PIV ni OTP.
+  La FEITIAN K49 n'est pas apparue comme lecteur PC/SC (branchement non confirmé à ce moment).
+
+### Non inclus
+* Déverrouillage PIV et challenge-response : **non proposés** tant qu'aucune clé PIV ou YubiKey n'a permis
+  un essai réel. L'applet OTP détecté n'est jamais déclaré « challenge-response disponible » (la
+  configuration de l'emplacement HMAC-SHA1 n'est pas vérifiée).
+
 ## [0.9.1] - 2026-11-28
 
 ### Ajouté

@@ -5,7 +5,7 @@
 Bloc-notes chiffré, hors ligne, portable sur clé USB. Windows 10 / 11 x64, sans installation ni droits
 administrateur, sans compte, sans télémétrie, sans accès réseau.
 
-**Version 0.9.1.** Logiciel personnel **non audité par un tiers** : ne lui confiez pas de secrets
+**Version 0.10.0.** Logiciel personnel **non audité par un tiers** : ne lui confiez pas de secrets
 vitaux sans sauvegarde indépendante. Voir [SECURITY.md](SECURITY.md).
 
 ## En bref
@@ -26,7 +26,7 @@ vitaux sans sauvegarde indépendante. Voir [SECURITY.md](SECURITY.md).
 | Méthodes multiples : ajout, retrait, changement de mot de passe sans rechiffrement | ✅ |
 | Clés FIDO2 via Windows WebAuthn, sans droits administrateur | ✅ essai réel réussi avec une **FEITIAN BioPass K49** ; **aucune YubiKey essayée** |
 | Détection des clés de sécurité USB branchées | ✅ USB seulement |
-| PIV, challenge-response YubiKey | ❌ reportés : aucune YubiKey disponible pour établir la compatibilité |
+| Détection PIV et YubiKey OTP (PC/SC, lecture seule, diagnostic) | ✅ aucune clé PIV ni YubiKey essayée : déverrouillage PIV / challenge-response **non proposé** |
 | Dossiers, carnets, sous-carnets, notes : renommer, dupliquer, déplacer (entre carnets et entre dossiers), corbeille, compactage | ✅ |
 | Onglets, recherche et remplacement (note, carnet, coffre), aller à la ligne, zoom, caractères invisibles | ✅ |
 | Encodages : « Interpréter comme » / « Convertir vers », caractères perdus, BOM, CRLF / LF / CR | ✅ |
