@@ -131,6 +131,7 @@
         <MenuItem Header="Versions de la note _ouverte…" Command="{Binding NoteVersionsCommand}" />
       </MenuItem>
       <MenuItem Header="_Sécurité">
+        <MenuItem Header="_Changer le mot de passe du coffre…" Command="{Binding ChangeMainPasswordCommand}" />
         <MenuItem Header="_Méthodes de déverrouillage… (mot de passe, clés, récupération)" Command="{Binding ManageUnlockMethodsCommand}" />
         <MenuItem Header="Vérifier l'_intégrité du coffre…" Command="{Binding VerifyIntegrityCommand}" />
         <MenuItem Header="_Renouveler la clé maîtresse…" Command="{Binding RotateMasterKeyCommand}" />

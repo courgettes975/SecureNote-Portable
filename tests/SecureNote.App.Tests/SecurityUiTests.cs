@@ -192,6 +192,24 @@ public sealed class SecurityUiTests : IDisposable
     }
 
     [AvaloniaFact]
+    public async Task Change_password_from_the_security_menu()
+    {
+        var vm = NewVaultPage();
+        _dialogs.Passwords.Enqueue("azerty");                                  // refused
+        await vm.ChangeMainPasswordCommand.ExecuteAsync(null);
+        Assert.Contains(_dialogs.Log, l => l.StartsWith("info:Mot de passe trop faible", StringComparison.Ordinal));
+        Assert.False(vm.Session.IsDirty);
+
+        _dialogs.Passwords.Enqueue("mot de passe direct tres long 77");
+        await vm.ChangeMainPasswordCommand.ExecuteAsync(null);
+        vm.SaveAndClose();
+
+        await Assert.ThrowsAsync<VaultUnlockException>(() => VaultSession.OpenAsync(VaultPath, new UnlockRequest { Password = Pwd }, _crypto));
+        using var o = await VaultSession.OpenAsync(VaultPath, new UnlockRequest { Password = "mot de passe direct tres long 77" }, _crypto);
+        Assert.False(o.IsLocked);
+    }
+
+    [AvaloniaFact]
     public async Task New_recovery_code_must_be_typed_back_correctly_and_last_method_cannot_be_removed()
     {
         var vm = NewVaultPage();

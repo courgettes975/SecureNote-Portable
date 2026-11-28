@@ -41,6 +41,10 @@ public partial class VaultViewModel
         }
     }
 
+    /// <summary>Direct entry of the Security menu: changes the main password without opening the methods list.</summary>
+    [RelayCommand]
+    private Task ChangeMainPasswordAsync() => ChangePasswordAsync(null);
+
     private static string DescribeSlot(KeySlot s)
     {
         var kind = s.Type switch

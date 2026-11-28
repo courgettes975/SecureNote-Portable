@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## [0.9.1] - 2026-11-28
+
+### Ajouté
+* **Sécurité › Changer le mot de passe du coffre…** : accès direct (auparavant caché dans les méthodes de déverrouillage).
+
 ## [0.9.0] - 2026-11-27
 
 ### Modifié
