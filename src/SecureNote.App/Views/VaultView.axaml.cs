@@ -22,6 +22,8 @@ public partial class VaultView : UserControl
     public VaultView()
     {
         InitializeComponent();
+        // macOS: the Cmd key answers like Ctrl (shortcuts, menu hints, tooltips).
+        SecureNote.App.Services.PlatformShortcuts.Apply(this);
         // In-note search / replace (Ctrl+F / Ctrl+H): case, whole word and regular expression options.
         _searchPanel = SearchPanel.Install(Editor);
         InitializeFormatting();
@@ -178,9 +180,17 @@ public partial class VaultView : UserControl
 
     private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.Key == Key.F && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift))
+        // On macOS the same shortcuts answer to Cmd (Meta) as well as Ctrl.
+        var command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.None;
+        if (e.Key == Key.F && (e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)
+                               || (command != KeyModifiers.None && e.KeyModifiers == (command | KeyModifiers.Shift))))
         {
             OnFocusVaultSearch(sender, e);
+            e.Handled = true;
+        }
+        else if (command != KeyModifiers.None && e.KeyModifiers == command && e.Key is Key.F or Key.H)
+        {
+            if (e.Key == Key.F) OnFind(sender, e); else OnReplace(sender, e);
             e.Handled = true;
         }
     }

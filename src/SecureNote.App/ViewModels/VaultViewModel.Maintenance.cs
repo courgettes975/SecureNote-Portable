@@ -109,7 +109,7 @@ public partial class VaultViewModel
         {
             UpdateSaveState();
             await _dialogs.InfoAsync("Renouveler la clé maîtresse",
-                "La nouvelle clé est en place en mémoire mais l'écriture a échoué : le fichier sur le support est encore l'ancien. Vérifiez le support puis enregistrez (Ctrl+S) avant de fermer.");
+                SecureNote.App.Services.PlatformShortcuts.Adapt("La nouvelle clé est en place en mémoire mais l'écriture a échoué : le fichier sur le support est encore l'ancien. Vérifiez le support puis enregistrez (Ctrl+S) avant de fermer."));
             _log.Exception("ROTATE_IO", ex);
             return;
         }

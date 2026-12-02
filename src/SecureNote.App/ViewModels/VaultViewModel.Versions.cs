@@ -65,7 +65,7 @@ public partial class VaultViewModel
                 continue;
             }
             tab.Document.Text = text;
-            StatusMessage = "Version restaurée dans l'éditeur : enregistrez pour la conserver, ou Ctrl+Z pour revenir.";
+            StatusMessage = SecureNote.App.Services.PlatformShortcuts.Adapt("Version restaurée dans l'éditeur : enregistrez pour la conserver, ou Ctrl+Z pour revenir.");
             return;
         }
     }

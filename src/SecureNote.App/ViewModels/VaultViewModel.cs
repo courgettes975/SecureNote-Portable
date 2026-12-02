@@ -540,7 +540,7 @@ public partial class VaultViewModel : ObservableObject
         var preview = reinterpreted.Length > 300 ? reinterpreted[..300] + "…" : reinterpreted;
         if (!await _dialogs.ConfirmAsync("Interpréter comme…",
                 $"Relire les octets de cette note comme {Name(encodingId)} (au lieu de {Name(current)}) ?\n\n"
-                + "Aucun caractère n'est converti : seul l'affichage change. Annulable avec Ctrl+Z tant que la note n'est pas enregistrée.\n\nAperçu :\n" + preview,
+                + SecureNote.App.Services.PlatformShortcuts.Adapt("Aucun caractère n'est converti : seul l'affichage change. Annulable avec Ctrl+Z tant que la note n'est pas enregistrée.") + "\n\nAperçu :\n" + preview,
                 "Interpréter", "Annuler"))
         {
             return;

@@ -10,11 +10,15 @@
 * Dossier portable déduit du bundle (`Nom.app/Contents/MacOS` : la racine est le dossier qui contient le `.app`).
 * Export PDF sur macOS : résolveur de polices (Arial, Times New Roman, Courier New de `/System/Library/Fonts/Supplemental`).
 
+* **Raccourcis macOS** : la touche Commande répond comme Ctrl (Cmd+S, Cmd+L, Cmd+N, Cmd+F, Cmd+H...),
+  les menus, les info-bulles et les messages affichent Cmd. Ctrl reste accepté. Ctrl+Tab est inchangé
+  (Cmd+Tab appartient à macOS). Code : `PlatformShortcuts`.
+
 ### Limites de la version macOS
-* **Non testée sur un Mac** : compilation et contenu de l'archive vérifiés, pas le lancement.
+* Essai réel sur un Mac Apple Silicon (arm64) et en x64 sous Rosetta : création de coffre, note, enregistrement,
+  verrouillage, export PDF (arm64). Pas essayée sur un Mac Intel ni sur un clavier de Mac (Cmd non encore vérifié).
 * Non signée par un développeur Apple, non notarisée.
 * Pas de clé FIDO2 / PIV, pas de verrouillage à la mise en veille ou au verrouillage de session.
-* Raccourcis sur la touche Control, pas Commande.
 
 ## [0.10.0] - 2026-11-28
 

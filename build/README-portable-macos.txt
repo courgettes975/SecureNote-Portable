@@ -28,10 +28,10 @@ DIFFÉRENCES AVEC LA VERSION WINDOWS
     code de récupération uniquement. Un coffre qui a une clé matérielle reste
     ouvrable par ses autres méthodes.
   - Verrouillage automatique à la mise en veille ou au verrouillage de la
-    session macOS : NON disponible. Verrouillez avec Ctrl+L (touche Control,
-    pas Commande) et utilisez le délai d'inactivité.
-  - Tous les raccourcis utilisent la touche Control (Ctrl+S, Ctrl+L...) et non
-    Commande : les raccourcis habituels de macOS ne sont pas repris.
+    session macOS : NON disponible. Verrouillez avec Cmd+L et utilisez le délai
+    d'inactivité.
+  - Raccourcis : la touche Commande fonctionne (Cmd+S, Cmd+L, Cmd+N, Cmd+F...),
+    les menus l'affichent. La touche Control reste acceptée.
   - Export PDF : polices Arial, Times New Roman et Courier New de macOS.
   - Dossier système lu pour les polices : /System/Library/Fonts/Supplemental.
 
