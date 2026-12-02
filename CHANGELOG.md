@@ -10,6 +10,10 @@
 * Dossier portable déduit du bundle (`Nom.app/Contents/MacOS` : la racine est le dossier qui contient le `.app`).
 * Export PDF sur macOS : résolveur de polices (Arial, Times New Roman, Courier New de `/System/Library/Fonts/Supplemental`).
 
+* **Vrais fichiers `.dmg`** (APFS compressé, `hdiutil`) fabriqués sur un Mac par SSH : `build/make-dmg-on-mac.ps1`.
+  Les images ISO produites sans Mac (`build/make-dmg.py`, abandonné) s'ouvraient avec des noms illisibles
+  (`N0000001`...) sur macOS récent. « Premier lancement.command » refuse maintenant de tourner depuis une image
+  en lecture seule et explique de copier le dossier d'abord.
 * **Raccourcis macOS** : la touche Commande répond comme Ctrl (Cmd+S, Cmd+L, Cmd+N, Cmd+F, Cmd+H...),
   les menus, les info-bulles et les messages affichent Cmd. Ctrl reste accepté. Ctrl+Tab est inchangé
   (Cmd+Tab appartient à macOS). Code : `PlatformShortcuts`.

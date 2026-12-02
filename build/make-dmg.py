@@ -1,4 +1,7 @@
-"""Creates a .dmg from a macOS portable folder WITHOUT a Mac (needs: pip install pycdlib).
+"""OBSOLETE: do not use. Recent macOS versions (checked on macOS 27) ignore the Rock Ridge names of such an image and
+show ISO names (N0000001...). Use build/make-dmg-on-mac.ps1 (real hdiutil image, built on a Mac over SSH) instead.
+
+Creates a .dmg from a macOS portable folder WITHOUT a Mac (needs: pip install pycdlib).
 
 IMPORTANT: this is NOT a native UDIF/HFS+ disk image. It is an ISO 9660 image with Rock Ridge extensions (long names,
 Unix permissions) saved with the .dmg extension. macOS mounts such an image on double-click (read-only). A real DMG
