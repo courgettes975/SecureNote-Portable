@@ -27,6 +27,7 @@ vitaux sans sauvegarde indépendante. Voir [SECURITY.md](SECURITY.md).
 | Clés FIDO2 via Windows WebAuthn, sans droits administrateur | ✅ essai réel réussi avec une **FEITIAN BioPass K49** ; **aucune YubiKey essayée** |
 | Détection des clés de sécurité USB branchées | ✅ USB seulement |
 | Détection PIV et YubiKey OTP (PC/SC, lecture seule, diagnostic) | ✅ aucune clé PIV ni YubiKey essayée : déverrouillage PIV / challenge-response **non proposé** |
+| Version macOS (arm64 et x64), `build/publish-macos.ps1` | ⚠ compilée, **jamais lancée sur un Mac** ; non signée ; sans clé matérielle |
 | Dossiers, carnets, sous-carnets, notes : renommer, dupliquer, déplacer (entre carnets et entre dossiers), corbeille, compactage | ✅ |
 | Onglets, recherche et remplacement (note, carnet, coffre), aller à la ligne, zoom, caractères invisibles | ✅ |
 | Encodages : « Interpréter comme » / « Convertir vers », caractères perdus, BOM, CRLF / LF / CR | ✅ |

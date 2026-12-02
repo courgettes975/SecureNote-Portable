@@ -12,7 +12,26 @@ public sealed class PortablePaths
 
     public PortablePaths(string? rootOverride = null)
     {
-        Root = Path.GetFullPath(rootOverride ?? AppContext.BaseDirectory);
+        Root = Path.GetFullPath(rootOverride ?? ResolveRoot(AppContext.BaseDirectory));
+    }
+
+    /// <summary>
+    /// On macOS the program lives in <c>Name.app/Contents/MacOS</c>: the portable root is then the folder that
+    /// CONTAINS the <c>.app</c> bundle, so that Data sits next to the bundle on the USB drive. Elsewhere the root is
+    /// the folder of the executable.
+    /// </summary>
+    public static string ResolveRoot(string baseDirectory)
+    {
+        var dir = new DirectoryInfo(Path.GetFullPath(baseDirectory));
+        if (string.Equals(dir.Name, "MacOS", StringComparison.Ordinal)
+            && dir.Parent is { Name: "Contents" } contents
+            && contents.Parent is { } bundle
+            && bundle.Name.EndsWith(".app", StringComparison.OrdinalIgnoreCase)
+            && bundle.Parent is { } outside)
+        {
+            return outside.FullName;
+        }
+        return dir.FullName;
     }
 
     /// <summary>Folder of the executable.</summary>

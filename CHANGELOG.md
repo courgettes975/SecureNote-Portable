@@ -1,5 +1,21 @@
 # Journal des modifications
 
+## [Non publié]
+
+### Ajouté
+* **Version macOS** (Apple Silicon `osx-arm64` et Intel `osx-x64`), compilée depuis Windows par
+  `build/publish-macos.ps1` : bundle `SecureNote Portable.app`, dossier `Data` à côté du bundle, archive
+  `.tar.gz` aux droits Unix corrects, icône `.icns` (`build/make-icns.py`), script `Premier lancement.command`
+  (retrait de la quarantaine et signature ad hoc locale).
+* Dossier portable déduit du bundle (`Nom.app/Contents/MacOS` : la racine est le dossier qui contient le `.app`).
+* Export PDF sur macOS : résolveur de polices (Arial, Times New Roman, Courier New de `/System/Library/Fonts/Supplemental`).
+
+### Limites de la version macOS
+* **Non testée sur un Mac** : compilation et contenu de l'archive vérifiés, pas le lancement.
+* Non signée par un développeur Apple, non notarisée.
+* Pas de clé FIDO2 / PIV, pas de verrouillage à la mise en veille ou au verrouillage de session.
+* Raccourcis sur la touche Control, pas Commande.
+
 ## [0.10.0] - 2026-11-28
 
 ### Ajouté (phase 6, périmètre réduit)

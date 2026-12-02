@@ -49,8 +49,12 @@ public sealed record PdfExportResult(byte[] Pdf, int PageCount, int NoteCount, i
 /// </summary>
 public static partial class PdfExporter
 {
-    /// <summary>Fonts offered in the export dialog (present on every supported Windows).</summary>
-    public static IReadOnlyList<string> Fonts { get; } = ["Arial", "Segoe UI", "Calibri", "Times New Roman", "Consolas", "Courier New"];
+    /// <summary>Fonts offered in the export dialog (present on every supported Windows; the core macOS families on a Mac).</summary>
+    public static IReadOnlyList<string> Fonts { get; } = OperatingSystem.IsMacOS()
+        ? ["Arial", "Times New Roman", "Courier New"]
+        : ["Arial", "Segoe UI", "Calibri", "Times New Roman", "Consolas", "Courier New"];
+
+    private static readonly string[] MacFontDirectories = ["/System/Library/Fonts/Supplemental", "/Library/Fonts"];
 
     private static readonly object s_fontLock = new();
     private static bool s_fontsConfigured;
@@ -336,6 +340,7 @@ public static partial class PdfExporter
             if (s_fontsConfigured) return;
             // The cross-platform build of PDFsharp must be told to read the fonts installed in Windows.
             if (OperatingSystem.IsWindows()) GlobalFontSettings.UseWindowsFontsUnderWindows = true;
+            else if (OperatingSystem.IsMacOS()) GlobalFontSettings.FontResolver = new FileFontResolver(MacFontDirectories);
             s_fontsConfigured = true;
         }
     }
