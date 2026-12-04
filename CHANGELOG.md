@@ -3,6 +3,12 @@
 ## [Non publié]
 
 ### Ajouté
+* **Installateur Windows** `SecureNotePortable-Setup-<version>.exe` (Inno Setup 6, `build/installer.iss` et
+  `build/make-installer.ps1`) : assistant en français, sans droits administrateur, dossier au choix
+  (`%LOCALAPPDATA%\Programs\SecureNote Portable` par défaut), raccourci du menu Démarrer, raccourci Bureau en option,
+  désinstallation dans « Applications installées ». Seuls le programme, ses bibliothèques et le README sont installés ;
+  la désinstallation conserve `Data` (coffres, sauvegardes, réglages). Testé : installation et désinstallation
+  silencieuses, démarrage du programme installé. Non signé (SmartScreen peut avertir).
 * **Version macOS** (Apple Silicon `osx-arm64` et Intel `osx-x64`), compilée depuis Windows par
   `build/publish-macos.ps1` : bundle `SecureNote Portable.app`, dossier `Data` à côté du bundle, archive
   `.tar.gz` aux droits Unix corrects, icône `.icns` (`build/make-icns.py`), script `Premier lancement.command`

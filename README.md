@@ -52,6 +52,10 @@ vitaux sans sauvegarde indépendante. Voir [SECURITY.md](SECURITY.md).
 
 ## Utiliser
 Copiez `dist\SecureNotePortable` sur une clé USB et lancez l'exécutable.
+Pour installer sur un PC : `dist\Installer\SecureNotePortable-Setup-<version>.exe` (assistant en français, sans droits
+administrateur, installation dans `%LOCALAPPDATA%\Programs` par défaut). La désinstallation conserve le dossier `Data`
+(coffres, sauvegardes, réglages). Fabrication : `pwsh build/make-installer.ps1` (Inno Setup 6). Windows SmartScreen peut
+avertir : l'installateur n'est pas signé.
 Mode d'emploi : [docs/07-GUIDE-UTILISATION.md](docs/07-GUIDE-UTILISATION.md).
 
 ## Compiler
