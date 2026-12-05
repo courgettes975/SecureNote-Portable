@@ -3,6 +3,9 @@
 ## [Non publié]
 
 ### Ajouté
+* **Texte riche dans l'éditeur** : dans une note enrichie, les symboles Markdown (`#`, `**`, `*`, `~~`, `` ` ``) sont masqués
+  sauf sur la ligne du curseur ; puces, tâches et citations sont dessinées avec des glyphes. Le texte stocké ne change pas.
+  Option Format › « Texte riche dans l'éditeur », activée par défaut (réglage `RichDisplay`). Tableaux et blocs de code gardent leur source.
 * **Installateur Windows** `SecureNotePortable-Setup-<version>.exe` (Inno Setup 6, `build/installer.iss` et
   `build/make-installer.ps1`) : assistant en français, sans droits administrateur, dossier au choix
   (`%LOCALAPPDATA%\Programs\SecureNote Portable` par défaut), raccourci du menu Démarrer, raccourci Bureau en option,

@@ -26,6 +26,26 @@ public sealed class MarkdownColorizer : DocumentColorizingTransformer
     /// <summary>Forgets the parsed document; call after every text change.</summary>
     public void Invalidate() => _doc = null;
 
+    /// <summary>The syntax characters of a line that the rich display hides or replaces (empty when it is off or for the caret line).</summary>
+    internal IReadOnlyList<RichMarker> MarkersFor(DocumentLine line, string documentText)
+    {
+        if (!Enabled || !HideMarkers || line.LineNumber == CaretLine) return [];
+        int index = line.LineNumber - 1;
+        var doc = _doc ??= MarkdownParser.Parse(documentText);
+        if (!Matches(doc, index, line))
+        {
+            doc = _doc = MarkdownParser.Parse(documentText);
+            if (!Matches(doc, index, line)) return [];
+        }
+        return RichMarkers.ForLine(doc.LineText(index), doc.Lines[index]);
+    }
+
+    /// <summary>Rich display: hide Markdown markers on every line except the one holding the caret.</summary>
+    public bool HideMarkers { get; set; } = true;
+
+    /// <summary>Line (1-based) holding the caret; its markers stay visible so it can be edited.</summary>
+    public int CaretLine { get; set; }
+
     protected override void ColorizeLine(DocumentLine line)
     {
         if (!Enabled) return;

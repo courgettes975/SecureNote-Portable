@@ -107,6 +107,7 @@ public partial class VaultView : UserControl
                 break;
             case nameof(VaultViewModel.IsRichNote):
             case nameof(VaultViewModel.ShowPreview):
+            case nameof(VaultViewModel.RichDisplay):
                 UpdateFormattingMode();
                 break;
             case nameof(VaultViewModel.EditorFontSize):

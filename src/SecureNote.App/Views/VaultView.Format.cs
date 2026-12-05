@@ -17,6 +17,8 @@ public partial class VaultView
     private void InitializeFormatting()
     {
         Editor.TextArea.TextView.LineTransformers.Add(_colorizer);
+        Editor.TextArea.TextView.ElementGenerators.Add(new MarkdownMarkerGenerator(_colorizer));
+        Editor.TextArea.Caret.PositionChanged += (_, _) => UpdateRichCaretLine();
         Preview.ImageProvider = name => _vm?.PreviewImageFor(name);
         _previewTimer.Tick += (_, _) =>
         {
@@ -40,10 +42,21 @@ public partial class VaultView
         }
     }
 
+    /// <summary>The caret moved to another line: show its markers again and hide those of the line it left.</summary>
+    private void UpdateRichCaretLine()
+    {
+        int line = Editor.TextArea.Caret.Line;
+        if (line == _colorizer.CaretLine) return;
+        _colorizer.CaretLine = line;
+        if (_colorizer.Enabled && _colorizer.HideMarkers) Editor.TextArea.TextView.Redraw();
+    }
+
     /// <summary>Rich notes are drawn with their formatting; the preview pane follows the "Aperçu" option.</summary>
     private void UpdateFormattingMode()
     {
         _colorizer.Enabled = _vm?.IsRichNote == true;
+        _colorizer.HideMarkers = _vm?.RichDisplay ?? true;
+        _colorizer.CaretLine = Editor.TextArea.Caret.Line;
         _colorizer.Invalidate();
         Editor.TextArea.TextView.Redraw();
         bool show = PreviewVisible;

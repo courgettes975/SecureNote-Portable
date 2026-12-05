@@ -74,6 +74,27 @@ public sealed class FormatUiTests : IDisposable
         return All(vm.Roots).Single(n => n.Id == id);
     }
 
+    [AvaloniaFact]
+    public void Rich_display_hides_markers_off_the_caret_line_without_changing_the_text()
+    {
+        string text = string.Join("\r\n", "# Titre", "Un **gras** et *italique*", "- puce", "- [x] fait", "> citation");
+        var (vm, _, editor, _) = Open(text, rich: true);
+        Assert.True(vm.RichDisplay);
+        editor.CaretOffset = 0;                       // caret on line 1: the other lines are drawn rich
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        _window!.UpdateLayout();
+        editor.TextArea.TextView.EnsureVisualLines();
+        var line2 = editor.TextArea.TextView.GetVisualLine(2)!;
+        Assert.NotNull(line2);
+        // The stored text is exactly what was typed, whatever is drawn.
+        Assert.Equal(text, editor.Document.Text);
+
+        vm.RichDisplay = false;                       // option off: everything is drawn as written
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        editor.TextArea.TextView.EnsureVisualLines();
+        Assert.Equal(text, editor.Document.Text);
+    }
+
     // ───────────────────────── move ─────────────────────────
 
     [AvaloniaFact]

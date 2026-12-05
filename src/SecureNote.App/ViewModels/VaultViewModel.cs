@@ -102,6 +102,7 @@ public partial class VaultViewModel : ObservableObject
         _editorFontSize = settings.EditorFontSize;
         _wordWrap = settings.WordWrap;
         _showInvisibles = settings.ShowInvisibles;
+        _richDisplay = settings.RichDisplay;
         _convertTabsToSpaces = settings.ConvertTabsToSpaces;
         _tabWidth = settings.TabWidth;
         EditorFontFamily = settings.EditorFontFamily;
@@ -142,6 +143,7 @@ public partial class VaultViewModel : ObservableObject
     [ObservableProperty] private double _editorFontSize;
     [ObservableProperty] private bool _wordWrap;
     [ObservableProperty] private bool _showInvisibles;
+    [ObservableProperty] private bool _richDisplay = true;
     [ObservableProperty] private bool _convertTabsToSpaces;
     [ObservableProperty] private int _tabWidth;
 
@@ -165,6 +167,7 @@ public partial class VaultViewModel : ObservableObject
 
     partial void OnWordWrapChanged(bool value) => _settings.WordWrap = value;
     partial void OnShowInvisiblesChanged(bool value) => _settings.ShowInvisibles = value;
+    partial void OnRichDisplayChanged(bool value) => _settings.RichDisplay = value;
     partial void OnConvertTabsToSpacesChanged(bool value) => _settings.ConvertTabsToSpaces = value;
     partial void OnTabWidthChanged(int value) => _settings.TabWidth = value;
     partial void OnSelectedTabChanged(NoteTabViewModel? value)

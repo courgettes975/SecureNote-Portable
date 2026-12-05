@@ -102,6 +102,7 @@
         <MenuItem Header="Colonne à _droite" Command="{Binding FormatCommand}" CommandParameter="table-right" />
         </MenuItem>
         <Separator />
+        <MenuItem Header="_Texte riche dans l'éditeur (masquer les symboles Markdown)" ToggleType="CheckBox" IsChecked="{Binding RichDisplay}" />
         <MenuItem Header="Afficher l'a_perçu mis en forme" ToggleType="CheckBox" IsChecked="{Binding ShowPreview}" />
         <MenuItem Header="Repasser la note en _texte brut…" Command="{Binding ConvertToPlainCommand}" />
       </MenuItem>

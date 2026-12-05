@@ -33,6 +33,8 @@ public sealed class AppSettings
     public double EditorFontSize { get; set; } = 14;
     public bool WordWrap { get; set; } = true;
     public bool ShowInvisibles { get; set; }
+    /// <summary>Rich notes: hide the Markdown symbols (except on the caret line) instead of only dimming them.</summary>
+    public bool RichDisplay { get; set; } = true;
     public bool ConvertTabsToSpaces { get; set; }
     public int TabWidth { get; set; } = 4;
 
