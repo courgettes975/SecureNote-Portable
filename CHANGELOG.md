@@ -3,6 +3,9 @@
 ## [Non publié]
 
 ### Ajouté
+* **Linux (Debian/Ubuntu)** : paquets `.deb` (amd64, arm64) et archives `.tar.gz` portables (`build/publish-linux.ps1`).
+  Installé sous /opt ou /usr, les données vont dans `~/.local/share/SecureNotePortable`. Export PDF avec polices Liberation/DejaVu.
+  FIDO2 et lecteurs de cartes non disponibles sous Linux.
 * **Texte riche dans l'éditeur** : dans une note enrichie, les symboles Markdown (`#`, `**`, `*`, `~~`, `` ` ``) sont masqués
   sauf sur la ligne du curseur ; puces, tâches et citations sont dessinées avec des glyphes. Le texte stocké ne change pas.
   Option Format › « Texte riche dans l'éditeur », activée par défaut (réglage `RichDisplay`). Tableaux et blocs de code gardent leur source.

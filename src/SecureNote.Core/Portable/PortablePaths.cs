@@ -31,7 +31,22 @@ public sealed class PortablePaths
         {
             return outside.FullName;
         }
+        // Installed from a .deb (under /opt or /usr) the program folder is read-only: keep the data in the user's own folder.
+        if (OperatingSystem.IsLinux() && IsSystemInstallFolder(dir.FullName))
+        {
+            var home = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+            if (string.IsNullOrWhiteSpace(home))
+                home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
+            return Path.Combine(home, "SecureNotePortable");
+        }
         return dir.FullName;
+    }
+
+    /// <summary>True for the folders a package manager owns (read-only for a normal user).</summary>
+    public static bool IsSystemInstallFolder(string path)
+    {
+        var p = path.Replace('\\', '/');
+        return p.StartsWith("/opt/", StringComparison.Ordinal) || p.StartsWith("/usr/", StringComparison.Ordinal);
     }
 
     /// <summary>Folder of the executable.</summary>

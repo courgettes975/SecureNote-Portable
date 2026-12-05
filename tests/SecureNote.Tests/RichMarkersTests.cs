@@ -65,3 +65,14 @@ public class RichMarkersTests
         foreach (var x in m) { Assert.True(x.Start >= last); Assert.True(x.End <= text.Length); last = x.End; }
     }
 }
+
+public class PortableRootLinuxTests
+{
+    [Theory]
+    [InlineData("/opt/securenote-portable", true)]
+    [InlineData("/usr/lib/securenote", true)]
+    [InlineData("/media/usb/SecureNote", false)]
+    [InlineData("/home/me/SecureNote", false)]
+    public void System_install_folders_are_recognised(string path, bool expected) =>
+        Assert.Equal(expected, SecureNote.Core.Portable.PortablePaths.IsSystemInstallFolder(path));
+}
