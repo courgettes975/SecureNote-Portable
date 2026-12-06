@@ -124,9 +124,8 @@ public sealed class PortablePaths
     {
         Directory.CreateDirectory(Temp);
         // Keep only letters and digits of the last extension segment: no path separators, no "..".
-        var last = (extension ?? "").Split('.', '\\', '/')[^1];
-        var ext = new string(last.Where(char.IsAsciiLetterOrDigit).Take(10).ToArray());
-        if (ext.Length > 0) ext = "." + ext;
+        // Same normalisation as the active-content check (FileTypeDetector), so both agree on the real extension.
+        var ext = SecureNote.Core.Files.FileTypeDetector.NormalizeExtension(extension);
         return Path.Combine(Temp, Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)).ToLowerInvariant() + ext);
     }
 

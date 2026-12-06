@@ -73,11 +73,43 @@ public sealed class VaultHeader
     {
         try
         {
-            return JsonSerializer.Deserialize<VaultHeader>(json, JsonOptions) ?? throw new VaultFormatException("En-tête vide.");
+            var header = JsonSerializer.Deserialize<VaultHeader>(json, JsonOptions) ?? throw new VaultFormatException("En-tête vide.");
+            header.ValidateShape();
+            return header;
         }
         catch (JsonException ex)
         {
             throw new VaultFormatException("En-tête du coffre illisible.", ex);
+        }
+    }
+
+    /// <summary>Maximum number of key slots accepted in a header (a real vault has a handful).</summary>
+    public const int MaxKeySlots = 32;
+
+    /// <summary>Maximum sum of MemoryKiB × Iterations over all password slots (≈ 21 slots at the default cost).</summary>
+    public const long MaxTotalKdfWork = 16L * 1024 * 1024;
+
+    /// <summary>
+    /// The header is unauthenticated until a slot has been unwrapped, so its shape is checked before any key
+    /// derivation: no JSON nulls where the code dereferences, bounded slot count and bounded total Argon2id work.
+    /// </summary>
+    private void ValidateShape()
+    {
+        if (KeySlots is null) throw new VaultFormatException("En-tête invalide : slots absents.");
+        if (KeySlots.Count > MaxKeySlots) throw new VaultFormatException("En-tête invalide : trop de slots de clé.");
+        long work = 0;
+        foreach (var s in KeySlots)
+        {
+            if (s is null || s.Type is null || s.Label is null || s.Nonce is null || s.WrappedKey is null)
+                throw new VaultFormatException("En-tête invalide : slot incomplet.");
+            if (s.Kdf is { } k)
+            {
+                if (k.Salt is null) throw new VaultFormatException("En-tête invalide : sel KDF absent.");
+                work += (long)Math.Max(k.MemoryKiB, 0) * Math.Max(k.Iterations, 0);
+                if (work > MaxTotalKdfWork) throw new VaultFormatException("En-tête invalide : coût de dérivation total excessif.");
+            }
+            if (s.Hardware is { } h && (h.Provider is null || h.RpId is null || h.CredentialId is null || h.Salt is null))
+                throw new VaultFormatException("En-tête invalide : données matérielles incomplètes.");
         }
     }
 }

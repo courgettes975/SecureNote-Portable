@@ -31,13 +31,34 @@ public static class FileTypeDetector
         ".exe", ".msi", ".msp", ".bat", ".cmd", ".ps1", ".psm1", ".js", ".jse", ".vbs", ".vbe", ".wsf", ".wsh", ".scr",
         ".com", ".pif", ".lnk", ".hta", ".jar", ".cpl", ".reg", ".dll", ".msc", ".url", ".scf", ".inf", ".chm",
         ".appx", ".msix", ".application", ".gadget", ".iso", ".img", ".vhd", ".docm", ".xlsm", ".pptm", ".dotm", ".xlam",
+        // Handlers that run or load content with one click (not covered by the list above).
+        ".rdp", ".jnlp", ".library-ms", ".search-ms", ".searchconnector-ms", ".settingcontent-ms", ".theme", ".themepack",
+        ".appref-ms", ".diagcab", ".vsto", ".wsc", ".sct", ".ps1xml", ".psd1", ".psc1", ".xll", ".wll", ".mht", ".mhtml",
+        ".hta", ".vbscript", ".msh", ".msh1", ".msh2", ".mshxml", ".terminal", ".command", ".pkg", ".dmg", ".app", ".sh",
+        ".ppsm", ".potm", ".sldm", ".xltm", ".xlsb", ".ade", ".adp", ".mde", ".mdb", ".accde", ".accdb", ".dot", ".xla",
     };
+
+    /// <summary>
+    /// The extension exactly as it will be written to disk when an attachment is opened externally: only ASCII
+    /// letters and digits of the last segment (max 10), lower-cased, with a leading dot. The block list must be
+    /// evaluated on THIS value, otherwise "x.b-at" would pass the check and be launched as "x.bat".
+    /// </summary>
+    public static string NormalizeExtension(string? extension)
+    {
+        var last = (extension ?? "").Split('.', '\\', '/')[^1];
+        var ext = new string(last.Where(char.IsAsciiLetterOrDigit).Take(10).ToArray()).ToLowerInvariant();
+        return ext.Length > 0 ? "." + ext : "";
+    }
 
     private static readonly string[] s_imageExtensions = [".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff"];
 
     public const int HeaderBytesNeeded = 512;
 
-    public static bool HasActiveExtension(string fileName) => s_activeExtensions.Contains(Path.GetExtension(fileName));
+    public static bool HasActiveExtension(string fileName)
+    {
+        var raw = Path.GetExtension(fileName);
+        return s_activeExtensions.Contains(raw) || s_activeExtensions.Contains(NormalizeExtension(raw));
+    }
 
     public static DetectedFileType Detect(ReadOnlySpan<byte> header, string fileName)
     {

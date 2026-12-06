@@ -156,6 +156,59 @@ public class Phase5Tests
     [InlineData(".exe"), InlineData(".MSI"), InlineData(".bat"), InlineData(".cmd"), InlineData(".ps1"), InlineData(".js"), InlineData(".vbs"), InlineData(".scr")]
     public void Listed_active_extensions_are_blocked(string ext) => Assert.True(FileTypeDetector.HasActiveExtension("x" + ext));
 
+    // Audit 2026-12: the block list must judge the extension the temp file will really get.
+    [Theory]
+    [InlineData("x.b-at"), InlineData("x.ba t"), InlineData("x.bat "), InlineData("x.cm-d"), InlineData("x.v_bs"), InlineData("x.ps​1")]
+    public void Extensions_that_normalise_to_an_active_one_are_blocked(string name)
+    {
+        Assert.True(FileTypeDetector.HasActiveExtension(name));
+        Assert.True(FileTypeDetector.Detect("echo test"u8, name).IsActiveContent);
+    }
+
+    [Theory]
+    [InlineData(".rdp"), InlineData(".jnlp"), InlineData(".library-ms"), InlineData(".settingcontent-ms"), InlineData(".xll"), InlineData(".theme"), InlineData(".appref-ms")]
+    public void One_click_handler_extensions_are_blocked(string ext) => Assert.True(FileTypeDetector.HasActiveExtension("x" + ext));
+
+    [Theory]
+    [InlineData("rapport.pdf"), InlineData("photo.jpg"), InlineData("notes.txt"), InlineData("README")]
+    public void Ordinary_extensions_are_not_blocked(string name) => Assert.False(FileTypeDetector.HasActiveExtension(name));
+
+    [Fact]
+    public void Temp_file_extension_matches_the_checked_extension()
+    {
+        using var dir = new TempDir();
+        var p = new PortablePaths(dir.Path);
+        Assert.EndsWith(".bat", p.NewTempFilePath(Path.GetExtension("x.b-at")));
+        Assert.Equal(".bat", FileTypeDetector.NormalizeExtension(".b-at"));
+    }
+
+    private static string SlotJson(string hardware = "null", int mem = 65536, int it = 3) =>
+        "{\"id\":\"" + Guid.NewGuid() + "\",\"type\":\"password\",\"label\":\"p\",\"nonce\":\"AAAA\",\"wrappedKey\":\"AAAA\","
+        + "\"kdf\":{\"alg\":\"argon2id\",\"salt\":\"AAAA\",\"memoryKiB\":" + mem + ",\"iterations\":" + it + ",\"parallelism\":4},"
+        + "\"hardware\":" + hardware + "}";
+
+    private static byte[] HeaderJson(params string[] slots) =>
+        Encoding.UTF8.GetBytes("{\"vaultId\":\"" + Guid.NewGuid() + "\",\"generation\":1,\"aead\":\"AES-256-GCM\",\"keySlots\":[" + string.Join(',', slots) + "]}");
+
+    [Fact]
+    public void Header_with_a_normal_slot_is_accepted() =>
+        Assert.Single(VaultHeader.FromJsonBytes(HeaderJson(SlotJson())).KeySlots);
+
+    [Fact]
+    public void Header_with_too_many_slots_is_rejected_before_any_kdf() =>
+        Assert.Throws<VaultFormatException>(() => VaultHeader.FromJsonBytes(HeaderJson(Enumerable.Range(0, VaultHeader.MaxKeySlots + 1).Select(_ => SlotJson(mem: 19 * 1024, it: 1)).ToArray())));
+
+    [Fact]
+    public void Header_with_excessive_total_kdf_work_is_rejected() =>
+        Assert.Throws<VaultFormatException>(() => VaultHeader.FromJsonBytes(HeaderJson(SlotJson(mem: 4 * 1024 * 1024, it: 64))));
+
+    [Theory]
+    [InlineData("{\"provider\":\"windows-webauthn\",\"rpId\":\"x\",\"credentialId\":\"AAAA\",\"salt\":null}")]
+    [InlineData("{\"provider\":\"windows-webauthn\",\"rpId\":\"x\",\"credentialId\":null,\"salt\":\"AAAA\"}")]
+    [InlineData("{\"provider\":null,\"rpId\":\"x\",\"credentialId\":\"AAAA\",\"salt\":\"AAAA\"}")]
+    public void Header_with_null_hardware_fields_is_rejected(string hardware) =>
+        Assert.Throws<VaultFormatException>(() => VaultHeader.FromJsonBytes(HeaderJson(SlotJson(hardware))));
+
     [Fact]
     public void Temp_file_names_are_random_and_reveal_only_the_extension()
     {

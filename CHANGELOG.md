@@ -30,6 +30,15 @@
   les menus, les info-bulles et les messages affichent Cmd. Ctrl reste accepté. Ctrl+Tab est inchangé
   (Cmd+Tab appartient à macOS). Code : `PlatformShortcuts`.
 
+### Sécurité
+* **Pièces jointes ouvertes hors du coffre** : la liste des formats actifs est vérifiée sur l'extension que
+  le fichier temporaire reçoit réellement (`x.b-at` ou `x.bat ` étaient écrits en `.bat` sans être bloqués).
+  Liste étendue (`.rdp`, `.jnlp`, `.library-ms`, `.search-ms`, `.settingcontent-ms`, `.theme`, `.appref-ms`,
+  `.diagcab`, `.vsto`, `.xll`, `.mht`, `.sh`, `.command`, `.pkg`, `.dmg`, formats Office et Access à macros...).
+* **En-tête du coffre** : avant toute dérivation de clé, l'en-tête (non authentifié à ce stade) est refusé
+  s'il contient plus de 32 slots, un coût Argon2id cumulé excessif ou des champs nuls (sel, nonce, clé
+  enveloppée, données de clé FIDO2). Un fichier forgé ne peut plus bloquer ni faire planter l'ouverture.
+
 ### Limites de la version macOS
 * Essai réel sur un Mac Apple Silicon (arm64) et en x64 sous Rosetta : création de coffre, note, enregistrement,
   verrouillage, export PDF (arm64). Pas essayée sur un Mac Intel ni sur un clavier de Mac (Cmd non encore vérifié).
