@@ -44,8 +44,18 @@ public static class InlineMarkdown
     {
         ArgumentNullException.ThrowIfNull(text);
         var runs = new List<InlineRun>();
-        ParseRange(text, 0, text.Length, InlineStyle.None, runs);
+        ParseRange(text, 0, text.Length, InlineStyle.None, runs, new ScanBudget(text.Length));
         return runs;
+    }
+
+    /// <summary>
+    /// Bounds the characters FindClose may examine for one line. Each opener without a closer scans to the end of
+    /// the line, so "*a *a *a ..." costs O(n²). Ordinary text never comes near the limit; past it, the remaining
+    /// openers are simply treated as plain text instead of freezing the UI thread (audit 2026-12, point 5).
+    /// </summary>
+    private sealed class ScanBudget(int length)
+    {
+        public long Left = 1_000_000 + 32L * length;
     }
 
     /// <summary>The text as a reader sees it: no markers, escapes resolved.</summary>
@@ -60,7 +70,7 @@ public static class InlineMarkdown
         return sb.ToString();
     }
 
-    private static void ParseRange(string t, int start, int end, InlineStyle style, List<InlineRun> runs)
+    private static void ParseRange(string t, int start, int end, InlineStyle style, List<InlineRun> runs, ScanBudget budget)
     {
         int textStart = start;
         int i = start;
@@ -102,11 +112,11 @@ public static class InlineMarkdown
                 int innerStart = i + marker.Length;
                 if (innerStart >= end || char.IsWhiteSpace(t[innerStart])) continue;
                 if (marker == "*" && t[innerStart] == '*') continue;
-                int close = FindClose(t, innerStart, end, marker);
+                int close = FindClose(t, innerStart, end, marker, budget);
                 if (close < 0) continue;
                 Flush(i);
                 runs.Add(new InlineRun(i, marker.Length, style, true));
-                ParseRange(t, innerStart, close, style | add, runs);
+                ParseRange(t, innerStart, close, style | add, runs, budget);
                 runs.Add(new InlineRun(close, marker.Length, style, true));
                 i = textStart = close + marker.Length;
                 matched = true;
@@ -117,10 +127,12 @@ public static class InlineMarkdown
         Flush(end);
     }
 
-    private static int FindClose(string t, int from, int end, string marker)
+    private static int FindClose(string t, int from, int end, string marker, ScanBudget budget)
     {
+        if (budget.Left <= 0) return -1;
         for (int j = from; j <= end - marker.Length; j++)
         {
+            if (--budget.Left < 0) return -1;
             char c = t[j];
             if (c == '\\') { j++; continue; }
             if (c == '`')

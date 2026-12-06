@@ -18,6 +18,32 @@ public class MarkdownTests
 
     // ───────────── inline ─────────────
 
+    // Audit 2026-12, point 5: unmatched openers used to cost O(n²) on one long line.
+    [Theory]
+    [InlineData("*a ")]
+    [InlineData("**a ")]
+    [InlineData("~~a ")]
+    [InlineData("***a ")]
+    public void Long_line_of_unmatched_openers_parses_quickly(string unit)
+    {
+        var line = string.Concat(Enumerable.Repeat(unit, 300_000));
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var runs = InlineMarkdown.Parse(line);
+        sw.Stop();
+        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(3), $"Parse a pris {sw.Elapsed.TotalSeconds:0.0} s");
+        Assert.Equal(line.Length, runs.Sum(r => r.Length));   // runs still cover the whole line
+        // ("***a ***a" legitimately pairs "**" markers, so only the single-marker cases stay entirely plain.)
+        if (!unit.StartsWith("***", StringComparison.Ordinal)) Assert.Equal(line, InlineMarkdown.StripMarkers(line));
+    }
+
+    [Fact]
+    public void Styles_still_apply_on_a_long_ordinary_line()
+    {
+        var line = string.Concat(Enumerable.Repeat("du **gras** et de l'*italique* ", 20_000));
+        var runs = InlineMarkdown.Parse(line);
+        Assert.Equal(40_000, runs.Count(r => !r.IsMarker && r.Style != InlineStyle.None));
+    }
+
     [Theory]
     [InlineData("texte simple", "texte simple")]
     [InlineData("un **gras** ici", "un <**>[B:gras]<**> ici")]

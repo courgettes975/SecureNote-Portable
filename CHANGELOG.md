@@ -2,6 +2,8 @@
 
 ## [Non publié]
 
+## [0.10.1] - 2026-12-06
+
 ### Ajouté
 * **Linux (Debian/Ubuntu)** : paquets `.deb` (amd64, arm64) et archives `.tar.gz` portables (`build/publish-linux.ps1`).
   Installé sous /opt ou /usr, les données vont dans `~/.local/share/SecureNotePortable`. Export PDF avec polices Liberation/DejaVu.
@@ -38,6 +40,11 @@
 * **En-tête du coffre** : avant toute dérivation de clé, l'en-tête (non authentifié à ce stade) est refusé
   s'il contient plus de 32 slots, un coût Argon2id cumulé excessif ou des champs nuls (sel, nonce, clé
   enveloppée, données de clé FIDO2). Un fichier forgé ne peut plus bloquer ni faire planter l'ouverture.
+* **Markdown en ligne** : l'analyse d'une très longue ligne de marqueurs sans fermeture (`*a *a *a ...`) était
+  quadratique et pouvait figer l'éditeur ; le travail est désormais borné par ligne (au-delà, texte brut).
+* **Fabrication des .dmg** (`build/make-dmg-on-mac.ps1`) : dossier de travail privé et imprévisible sur le Mac
+  (`mktemp -d`, 0700) au lieu de chemins fixes dans `/tmp`, empreinte SHA-256 vérifiée à l'aller (archive) et
+  au retour (image), nettoyage garanti.
 
 ### Limites de la version macOS
 * Essai réel sur un Mac Apple Silicon (arm64) et en x64 sous Rosetta : création de coffre, note, enregistrement,
